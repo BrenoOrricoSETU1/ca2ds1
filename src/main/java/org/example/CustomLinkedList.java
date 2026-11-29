@@ -40,6 +40,28 @@ public class CustomLinkedList<T> implements Iterable<T>, Serializable {
         size++;
     }
 
+    public void insertAt(int index, T item) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index " + index + " out of bounds for size " + size);
+        }
+        if (index == 0) {
+            addFirst(item);
+            return;
+        }
+        if (index == size) {
+            add(item);
+            return;
+        }
+        Node<T> previous = head;
+        for (int i = 0; i < index - 1; i++) {
+            previous = previous.next;
+        }
+        Node<T> node = new Node<>(item);
+        node.next = previous.next;
+        previous.next = node;
+        size++;
+    }
+
     public T get(int index) {
         checkIndex(index);
         Node<T> current = head;
