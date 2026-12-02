@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="651.0" prefWidth="1017.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.HomePageController">
+<BorderPane fx:id="mainPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="651.0" prefWidth="1017.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@style.css" fx:controller="org.example.HomePageController">
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
@@ -50,9 +50,9 @@
       </MenuBar>
    </top>
    <center>
-      <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: linear-gradient(to bottom, #eef4fb, #dbe7f5);" BorderPane.alignment="CENTER">
          <children>
-            <VBox fx:id="lotBox1" layoutX="14.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0">
+            <VBox fx:id="lotBox1" layoutX="14.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #b9cde6; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
@@ -63,7 +63,7 @@
                      </VBox.margin>
                   </ImageView>
 
-                  <Label fx:id="titleLabel1" prefHeight="17.0" prefWidth="208.0" text="Item Title">
+                  <Label fx:id="titleLabel1" prefHeight="17.0" prefWidth="208.0" text="Item Title" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1f3b5c;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -75,7 +75,7 @@
                      </padding>
                   </Label>
 
-                  <Label fx:id="currentBidLabel1" prefHeight="17.0" prefWidth="214.0" text="Current Bid">
+                  <Label fx:id="currentBidLabel1" prefHeight="17.0" prefWidth="214.0" text="Current Bid" style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -87,10 +87,10 @@
                      </padding>
                   </Label>
 
-                  <Button mnemonicParsing="false" onAction="#makeBid1" text="Make a Bid" />
+                  <Button mnemonicParsing="false" onAction="#makeBid1" text="Make a Bid" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
                </children>
             </VBox>
-            <VBox fx:id="lotBox2" layoutX="375.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0">
+            <VBox fx:id="lotBox2" layoutX="375.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #b9cde6; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
@@ -101,7 +101,7 @@
                      </VBox.margin>
                   </ImageView>
 
-                  <Label fx:id="titleLabel2" prefHeight="17.0" prefWidth="208.0" text="Item Title">
+                  <Label fx:id="titleLabel2" prefHeight="17.0" prefWidth="208.0" text="Item Title" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1f3b5c;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -113,7 +113,7 @@
                      </padding>
                   </Label>
 
-                  <Label fx:id="currentBidLabel2" prefHeight="17.0" prefWidth="214.0" text="Current Bid">
+                  <Label fx:id="currentBidLabel2" prefHeight="17.0" prefWidth="214.0" text="Current Bid" style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -125,10 +125,10 @@
                      </padding>
                   </Label>
 
-                  <Button mnemonicParsing="false" onAction="#makeBid2" text="Make a Bid" />
+                  <Button mnemonicParsing="false" onAction="#makeBid2" text="Make a Bid" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
                </children>
             </VBox>
-            <VBox fx:id="lotBox3" layoutX="735.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0">
+            <VBox fx:id="lotBox3" layoutX="735.0" layoutY="144.0" prefHeight="337.0" prefWidth="268.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #b9cde6; -fx-border-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 8, 0, 0, 2);">
                <padding>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
@@ -139,7 +139,7 @@
                      </VBox.margin>
                   </ImageView>
 
-                  <Label fx:id="titleLabel3" prefHeight="17.0" prefWidth="208.0" text="Item Title">
+                  <Label fx:id="titleLabel3" prefHeight="17.0" prefWidth="208.0" text="Item Title" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1f3b5c;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -151,7 +151,7 @@
                      </padding>
                   </Label>
 
-                  <Label fx:id="currentBidLabel3" prefHeight="17.0" prefWidth="214.0" text="Current Bid">
+                  <Label fx:id="currentBidLabel3" prefHeight="17.0" prefWidth="214.0" text="Current Bid" style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;">
                      <padding>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </padding>
@@ -163,11 +163,11 @@
                      </padding>
                   </Label>
 
-                  <Button mnemonicParsing="false" onAction="#makeBid3" text="Make a Bid" />
+                  <Button mnemonicParsing="false" onAction="#makeBid3" text="Make a Bid" style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
                </children>
             </VBox>
-            <Label layoutX="470.0" layoutY="14.0" text="Deal not Done" />
-            <Separator layoutX="410.0" layoutY="31.0" prefWidth="200.0" />
+            <Label layoutX="425.0" layoutY="14.0" text="Deal not Done" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1f3b5c;" />
+            <Separator layoutX="410.0" layoutY="55.0" prefWidth="200.0" style="-fx-background-color: #e67e22;" />
          </children>
       </AnchorPane>
    </center>

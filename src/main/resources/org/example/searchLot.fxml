@@ -10,9 +10,9 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="531.0" prefWidth="714.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.SearchLotController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="531.0" prefWidth="714.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@style.css" fx:controller="org.example.SearchLotController">
    <children>
-      <Label layoutX="305.0" layoutY="10.0" text="Search Auction Lots" />
+      <Label alignment="CENTER" layoutX="257.0" layoutY="6.0" prefWidth="200.0" styleClass="page-title" text="Search Auction Lots" />
       <TableView fx:id="lotTable" layoutX="14.0" layoutY="262.0" onMouseClicked="#viewLotDetails" prefHeight="223.0" prefWidth="691.0">
         <columns>
           <TableColumn fx:id="lotIdColumn" prefWidth="87.0" text="Lot ID" />
@@ -25,7 +25,7 @@
       </TableView>
       <Button fx:id="backButton" layoutX="14.0" layoutY="492.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />
       <Separator layoutX="14.0" layoutY="252.0" prefHeight="4.0" prefWidth="691.0" />
-      <Separator layoutX="257.0" layoutY="30.0" prefWidth="200.0" />
+      <Separator layoutX="257.0" layoutY="30.0" prefWidth="200.0" styleClass="page-title-line" />
       <TextField fx:id="titleField" layoutX="142.0" layoutY="48.0" prefHeight="25.0" prefWidth="175.0" />
       <ComboBox fx:id="typeComboBox" layoutX="143.0" layoutY="86.0" prefHeight="25.0" prefWidth="175.0" promptText="Select type" />
       <TextField fx:id="yearField" layoutX="142.0" layoutY="125.0" prefHeight="25.0" prefWidth="175.0" />

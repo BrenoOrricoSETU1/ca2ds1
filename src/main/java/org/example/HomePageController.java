@@ -50,9 +50,19 @@ public class HomePageController {
     private AuctionLot randomLot2;
     private AuctionLot randomLot3;
 
+    //the home page content, kept so we can go back to it
+    private javafx.scene.Node homeContent;
+
     @FXML
     private void initialize() {
+        homeContent = mainPane.getCenter();
         displayRandomLots();
+    }
+
+    //show the home page again with fresh lots (used after loading data)
+    private void goHome() {
+        displayRandomLots();
+        mainPane.setCenter(homeContent);
     }
 
     //select three unsold lots
@@ -272,7 +282,7 @@ public class HomePageController {
     @FXML
     private void load(){
         if (App.loadData()) {
-            mainPane.setCenter(null); // clear any open page so it doesn't show old data
+            goHome(); // back to the home page, showing the newly loaded lots
             showMessage(Alert.AlertType.INFORMATION, "Data loaded from " + App.SAVE_FILE);
         } else {
             showMessage(Alert.AlertType.ERROR, "Could not load " + App.SAVE_FILE);
@@ -291,7 +301,7 @@ public class HomePageController {
         }
 
         App.auctionSystem.loadSampleData();
-        mainPane.setCenter(null); // clear any open page so it doesn't show old data
+        goHome(); // back to the home page, showing the newly loaded lots
         showMessage(Alert.AlertType.INFORMATION, "Sample data loaded: "
                 + App.auctionSystem.getNumberOfLots() + " lots, "
                 + App.auctionSystem.getNumberOfBidders() + " bidders, "

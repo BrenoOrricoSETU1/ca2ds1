@@ -1,0 +1,57 @@
+/* Shared colour palette for every page (same colours as the home page) */
+
+.root {
+    -fx-background-color: linear-gradient(to bottom, #eef4fb, #dbe7f5);
+    -fx-accent: #e67e22;              /* selected rows / list items */
+    -fx-focus-color: #e67e22;         /* focus outline */
+    -fx-faint-focus-color: #e67e2222;
+    -fx-text-box-border: #b9cde6;     /* text fields, combo boxes, date pickers */
+}
+
+.label {
+    -fx-text-fill: #1f3b5c;
+}
+
+/* Page heading and the line under it */
+.page-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.page-title-line .line {
+    -fx-border-color: #e67e22;
+    -fx-border-width: 2 0 0 0;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #e67e22;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #cf6d17;
+}
+
+.button:pressed {
+    -fx-background-color: #b85f12;
+}
+
+/* Tables */
+.table-view {
+    -fx-background-color: #b9cde6, white;
+    -fx-background-insets: 0, 1;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #1f3b5c;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

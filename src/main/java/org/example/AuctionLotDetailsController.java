@@ -93,7 +93,7 @@ public class AuctionLotDetailsController {
         titleLabel.setText(lot.getTitle());
         typeLabel.setText(lot.getType());
         yearLabel.setText(String.valueOf(lot.getYear()));
-        priceLabel.setText(String.valueOf(lot.getPrice()));
+        priceLabel.setText("€ " + lot.getPrice());
         descriptionTextArea.setText(lot.getDescription());
 
         //Display image

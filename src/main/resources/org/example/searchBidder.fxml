@@ -9,10 +9,10 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="506.0" prefWidth="697.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.SearchBidderController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="506.0" prefWidth="697.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@style.css" fx:controller="org.example.SearchBidderController">
    <children>
-      <Label layoutX="312.0" layoutY="6.0" text="Search Bidder" />
-      <Separator layoutX="249.0" layoutY="22.0" prefWidth="200.0" />
+      <Label alignment="CENTER" layoutX="249.0" layoutY="0.0" prefWidth="200.0" styleClass="page-title" text="Search Bidder" />
+      <Separator layoutX="249.0" layoutY="22.0" prefWidth="200.0" styleClass="page-title-line" />
       <TextField fx:id="nameField" layoutX="138.0" layoutY="50.0" prefHeight="26.0" prefWidth="209.0" />
       <TextField fx:id="addressField" layoutX="138.0" layoutY="90.0" prefHeight="26.0" prefWidth="209.0" />
       <ComboBox fx:id="sortComboBox" layoutX="138.0" layoutY="127.0" prefHeight="26.0" prefWidth="209.0" promptText="Sort by" />

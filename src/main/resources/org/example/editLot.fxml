@@ -11,9 +11,9 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="484.0" prefWidth="977.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.EditLotController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="484.0" prefWidth="977.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@style.css" fx:controller="org.example.EditLotController">
    <children>
-      <Label layoutX="269.0" layoutY="14.0" text="Edit Auction Lot" />
+      <Label alignment="CENTER" layoutX="201.0" layoutY="6.0" prefWidth="200.0" styleClass="page-title" text="Edit Auction Lot" />
       <Label layoutX="23.0" layoutY="99.0" text="Title">
          <opaqueInsets>
             <Insets />
@@ -68,7 +68,7 @@
       <Button layoutX="265.0" layoutY="375.0" mnemonicParsing="false" onAction="#editLot" text="Save Changes" />
       <Button fx:id="backButton" layoutX="14.0" layoutY="442.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />
       <Label layoutX="222.0" layoutY="400.0" prefHeight="27.0" prefWidth="165.0" />
-      <Separator layoutX="201.0" layoutY="30.0" prefWidth="200.0" />
+      <Separator layoutX="201.0" layoutY="30.0" prefWidth="200.0" styleClass="page-title-line" />
       <ComboBox fx:id="selectTypeComboBox" layoutX="387.0" layoutY="59.0" prefHeight="26.0" prefWidth="160.0" promptText="Select Type" />
       <TextField fx:id="titleField" layoutX="80.0" layoutY="99.0" prefHeight="26.0" prefWidth="160.0" />
       <Label layoutX="9.0" layoutY="63.0" text="Select Lot" />

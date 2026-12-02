@@ -12,11 +12,11 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="588.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.AuctionLotDetailsController">
+<AnchorPane prefHeight="588.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@style.css" fx:controller="org.example.AuctionLotDetailsController">
    <children>
       <ImageView fx:id="imageViewLot" fitHeight="295.0" fitWidth="368.0" layoutX="14.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="462.0" layoutY="14.0" text="Auction Lot Details" />
-      <Separator layoutX="412.0" layoutY="31.0" prefWidth="200.0" />
+      <Label alignment="CENTER" layoutX="412.0" layoutY="7.0" prefWidth="200.0" styleClass="page-title" text="Auction Lot Details" />
+      <Separator layoutX="412.0" layoutY="31.0" prefWidth="200.0" styleClass="page-title-line" />
       <Label fx:id="typeLabel" layoutX="398.0" layoutY="86.0" text="Type">
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
