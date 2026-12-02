@@ -126,22 +126,10 @@
             <year>1950</year>
             <price>90.0</price>
             <imageUrl></imageUrl>
-            <sold>true</sold>
-            <saleDate>2026-12-02T12:27:02.8911168</saleDate>
-            <finalPrice>160.0</finalPrice>
+            <sold>false</sold>
+            <finalPrice>0.0</finalPrice>
             <bids>
-              <head>
-                <data class="org.example.Bid">
-                  <bidId>BID15</bidId>
-                  <lotId>LOT3</lotId>
-                  <bidderId>BIDDER1</bidderId>
-                  <amount>160.0</amount>
-                  <dateTime>2026-12-02T12:26:37.9223258</dateTime>
-                  <accepted>true</accepted>
-                </data>
-              </head>
-              <tail reference="../head"/>
-              <size>1</size>
+              <size>0</size>
             </bids>
           </value>
         </next>
@@ -436,14 +424,11 @@
                 <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[6]/value/bids/head/data"/>
                 <next>
                   <data class="org.example.Bid" reference="../../../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/value/bids/head/data"/>
-                  <next>
-                    <data class="org.example.Bid" reference="../../../../../../../../../../lots/table/org.example.HashTable_-HashNode[3]/next/value/bids/head/data"/>
-                  </next>
                 </next>
               </next>
             </head>
-            <tail reference="../head/next/next/next"/>
-            <size>4</size>
+            <tail reference="../head/next/next"/>
+            <size>3</size>
           </bids>
         </value>
       </org.example.HashTable_-HashNode>
@@ -539,12 +524,8 @@
         </next>
       </org.example.HashTable_-HashNode>
       <org.example.HashTable_-HashNode>
-        <key>BID15</key>
-        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[3]/next/value/bids/head/data"/>
-        <next>
-          <key>BID6</key>
-          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/next/data"/>
-        </next>
+        <key>BID6</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/next/data"/>
       </org.example.HashTable_-HashNode>
       <org.example.HashTable_-HashNode>
         <key>BID7</key>
@@ -570,7 +551,7 @@
       <null/>
       <null/>
     </table>
-    <size>15</size>
+    <size>14</size>
   </bids>
   <lotsByType>
     <table>
@@ -660,5 +641,5 @@
   </lotsByType>
   <nextLotNumber>12</nextLotNumber>
   <nextBidderNumber>6</nextBidderNumber>
-  <nextBidNumber>16</nextBidNumber>
+  <nextBidNumber>15</nextBidNumber>
 </org.example.AuctionSystem>
