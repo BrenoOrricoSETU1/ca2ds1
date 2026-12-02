@@ -125,9 +125,35 @@ public class AuctionLotDetailsController {
             statusLabel.setText("Available");
         }
 
+        //display the bids sorted highest first (insertion sort in Sorter)
         bidHistoryTable.getItems().clear();
-        for(Bid bid : lot.getBids()){
+        for(Bid bid : Sorter.sortBidsByAmountDescending(lot.getBids())){
             bidHistoryTable.getItems().add(bid);
+        }
+    }
+
+    //drill down: double-click a bid to open the bidder who made it
+    @FXML
+    private void viewBidderDetails(MouseEvent event){
+        if(event.getClickCount() != 2){
+            return;
+        }
+        Bid bid = bidHistoryTable.getSelectionModel().getSelectedItem();
+        if(bid == null){
+            return;
+        }
+
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("bidderDetails.fxml"));
+            Parent page = loader.load();
+            BidderDetailsController controller = loader.getController();
+            //the bidder is found by ID using hashing
+            controller.selectBidderById(bid.getBidderId());
+
+            BorderPane mainPane = (BorderPane) bidHistoryTable.getScene().getRoot();
+            mainPane.setCenter(page);
+        } catch(IOException e){
+            e.printStackTrace();
         }
     }
 
