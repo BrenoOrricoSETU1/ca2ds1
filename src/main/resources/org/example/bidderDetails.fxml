@@ -12,7 +12,7 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="471.0" prefWidth="696.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.BidderDetailsController">
    <children>
       <Button fx:id="backButton" layoutX="14.0" layoutY="432.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />
-      <TableView fx:id="bidHistoryTable" layoutX="14.0" layoutY="226.0" prefHeight="199.0" prefWidth="671.0">
+      <TableView fx:id="bidHistoryTable" layoutX="14.0" layoutY="226.0" onMouseClicked="#viewLotDetails" prefHeight="199.0" prefWidth="671.0">
         <columns>
           <TableColumn fx:id="lotIdColumn" prefWidth="75.0" text="Lot ID" />
           <TableColumn fx:id="lotTitleColumn" prefWidth="201.0" text="Lot Title" />

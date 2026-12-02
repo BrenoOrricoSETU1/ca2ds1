@@ -53,7 +53,7 @@
       <Label layoutX="486.0" layoutY="368.0" text="Bid History" />
       <Button fx:id="backButton" layoutX="17.0" layoutY="549.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />
       <Separator layoutX="451.0" layoutY="384.0" prefHeight="3.0" prefWidth="128.0" />
-      <TableView fx:id="bidHistoryTable" layoutX="17.0" layoutY="387.0" prefHeight="158.0" prefWidth="987.0">
+      <TableView fx:id="bidHistoryTable" layoutX="17.0" layoutY="387.0" onMouseClicked="#viewBidderDetails" prefHeight="158.0" prefWidth="987.0">
         <columns>
           <TableColumn fx:id="bidderIdColumn" prefWidth="259.0" text="Bidder ID" />
           <TableColumn fx:id="amountColumn" minWidth="0.0" prefWidth="479.0" text="Amount" />

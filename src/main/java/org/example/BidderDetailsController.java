@@ -8,6 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLOutput;
@@ -56,8 +58,9 @@ public class BidderDetailsController {
 
     @FXML
     private void initialize() {
+        //items look like "BIDDER1 - Mary Murphy" (ID first, same as the other pages)
         for(Bidder bidder : App.auctionSystem.getAllBidders()){
-            selectBidderComboBox.getItems().add(bidder.getName() + " - " + bidder.getBidderId());
+            selectBidderComboBox.getItems().add(bidder.getBidderId() + " - " + bidder.getName());
         }
 
         lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId"));
@@ -86,7 +89,7 @@ public class BidderDetailsController {
 
     @FXML
     private void selectBidder(){
-        if(selectBidderComboBox.getItems() == null){
+        if(selectBidderComboBox.getValue() == null){
             return;
         }
 
@@ -107,16 +110,41 @@ public class BidderDetailsController {
         //clear previous bidder's history
         bidHistoryTable.getItems().clear();
 
-        //display all bids made by the selected bidder
-        for(Bid bid : bidder.getBids()){
+        //display all bids made by the selected bidder, oldest first (insertion sort in Sorter)
+        for(Bid bid : Sorter.sortBidsByDateAscending(bidder.getBids())){
             bidHistoryTable.getItems().add(bid);
+        }
+    }
+
+    //drill down: double-click a bid to open the lot it was made on
+    @FXML
+    private void viewLotDetails(MouseEvent event){
+        if(event.getClickCount() != 2){
+            return;
+        }
+        Bid bid = bidHistoryTable.getSelectionModel().getSelectedItem();
+        if(bid == null){
+            return;
+        }
+
+        try{
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("auctionLotDetails.fxml"));
+            Parent page = loader.load();
+            AuctionLotDetailsController controller = loader.getController();
+            //the lot is found by ID using hashing
+            controller.selectLotById(bid.getLotId());
+
+            BorderPane mainPane = (BorderPane) bidHistoryTable.getScene().getRoot();
+            mainPane.setCenter(page);
+        } catch(IOException e){
+            e.printStackTrace();
         }
     }
 
     //select a bidder by id
     public void selectBidderById(String bidderId){
         for (String item : selectBidderComboBox.getItems()) {
-            if(item.endsWith(" - " + bidderId)){
+            if(item.startsWith(bidderId + " - ")){
                 selectBidderComboBox.setValue(item);
                 selectBidder();
                 return;
