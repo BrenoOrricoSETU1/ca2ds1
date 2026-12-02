@@ -13,18 +13,18 @@
    <children>
       <Label layoutX="312.0" layoutY="6.0" text="Search Bidder" />
       <Separator layoutX="249.0" layoutY="22.0" prefWidth="200.0" />
-      <TextField layoutX="138.0" layoutY="50.0" prefHeight="26.0" prefWidth="209.0" />
-      <TextField layoutX="138.0" layoutY="90.0" prefHeight="26.0" prefWidth="209.0" />
-      <ComboBox layoutX="138.0" layoutY="127.0" prefHeight="26.0" prefWidth="209.0" promptText="Sort by" />
+      <TextField fx:id="nameField" layoutX="138.0" layoutY="50.0" prefHeight="26.0" prefWidth="209.0" />
+      <TextField fx:id="addressField" layoutX="138.0" layoutY="90.0" prefHeight="26.0" prefWidth="209.0" />
+      <ComboBox fx:id="sortComboBox" layoutX="138.0" layoutY="127.0" prefHeight="26.0" prefWidth="209.0" promptText="Sort by" />
       <Button layoutX="217.0" layoutY="162.0" mnemonicParsing="false" onAction="#search" text="Search" />
       <Separator layoutY="195.0" prefHeight="9.0" prefWidth="697.0" />
-      <TableView layoutX="14.0" layoutY="204.0" prefHeight="265.0" prefWidth="669.0">
+      <TableView fx:id="bidderTable" layoutX="14.0" layoutY="204.0" onMouseClicked="#viewBidderDetails" prefHeight="265.0" prefWidth="669.0">
         <columns>
-          <TableColumn prefWidth="75.0" text="Bidder ID" />
-          <TableColumn prefWidth="151.0" text="Name" />
-            <TableColumn prefWidth="141.0" text="Address" />
-            <TableColumn prefWidth="135.0" text="Phone" />
-            <TableColumn minWidth="0.0" prefWidth="166.0" text="Email" />
+          <TableColumn fx:id="bidderIdColumn" prefWidth="75.0" text="Bidder ID" />
+          <TableColumn fx:id="nameColumn" prefWidth="151.0" text="Name" />
+            <TableColumn fx:id="addressColumn" prefWidth="141.0" text="Address" />
+            <TableColumn fx:id="phoneColumn" prefWidth="135.0" text="Phone" />
+            <TableColumn fx:id="emailColumn" minWidth="0.0" prefWidth="166.0" text="Email" />
         </columns>
       </TableView>
       <Button fx:id="backButton" layoutX="14.0" layoutY="475.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />

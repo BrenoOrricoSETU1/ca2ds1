@@ -10,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.sql.SQLOutput;
 import java.time.LocalDateTime;
 
 public class BidderDetailsController {
@@ -56,7 +57,7 @@ public class BidderDetailsController {
     @FXML
     private void initialize() {
         for(Bidder bidder : App.auctionSystem.getAllBidders()){
-            selectBidderComboBox.getItems().add(bidder.getName() + " - ID: " + bidder.getBidderId());
+            selectBidderComboBox.getItems().add(bidder.getName() + " - " + bidder.getBidderId());
         }
 
         lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId"));
@@ -109,6 +110,17 @@ public class BidderDetailsController {
         //display all bids made by the selected bidder
         for(Bid bid : bidder.getBids()){
             bidHistoryTable.getItems().add(bid);
+        }
+    }
+
+    //select a bidder by id
+    public void selectBidderById(String bidderId){
+        for (String item : selectBidderComboBox.getItems()) {
+            if(item.endsWith(" - " + bidderId)){
+                selectBidderComboBox.setValue(item);
+                selectBidder();
+                return;
+            }
         }
     }
 

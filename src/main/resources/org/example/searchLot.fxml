@@ -13,30 +13,30 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="531.0" prefWidth="714.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.SearchLotController">
    <children>
       <Label layoutX="305.0" layoutY="10.0" text="Search Auction Lots" />
-      <TableView layoutX="14.0" layoutY="262.0" prefHeight="223.0" prefWidth="691.0">
+      <TableView fx:id="lotTable" layoutX="14.0" layoutY="262.0" onMouseClicked="#viewLotDetails" prefHeight="223.0" prefWidth="691.0">
         <columns>
-          <TableColumn prefWidth="87.0" text="Lot ID" />
-          <TableColumn prefWidth="246.0" text="Title" />
-            <TableColumn prefWidth="105.0" text="Type" />
-            <TableColumn prefWidth="73.0" text="Year" />
-            <TableColumn prefWidth="88.0" text="Price €" />
-            <TableColumn prefWidth="91.0" text="Status" />
+          <TableColumn fx:id="lotIdColumn" prefWidth="87.0" text="Lot ID" />
+          <TableColumn fx:id="lotTitleColumn" prefWidth="246.0" text="Title" />
+            <TableColumn fx:id="typeColumn" prefWidth="105.0" text="Type" />
+            <TableColumn fx:id="yearColumn" prefWidth="73.0" text="Year" />
+            <TableColumn fx:id="priceColumn" prefWidth="88.0" text="Price €" />
+            <TableColumn fx:id="statusColumn" prefWidth="91.0" text="Status" />
         </columns>
       </TableView>
       <Button fx:id="backButton" layoutX="14.0" layoutY="492.0" mnemonicParsing="false" onAction="#backToMain" text="Back" />
       <Separator layoutX="14.0" layoutY="252.0" prefHeight="4.0" prefWidth="691.0" />
       <Separator layoutX="257.0" layoutY="30.0" prefWidth="200.0" />
-      <TextField layoutX="142.0" layoutY="48.0" prefHeight="25.0" prefWidth="175.0" />
-      <ComboBox layoutX="143.0" layoutY="86.0" prefHeight="25.0" prefWidth="175.0" />
-      <TextField layoutX="142.0" layoutY="125.0" prefHeight="25.0" prefWidth="175.0" />
-      <ComboBox layoutX="143.0" layoutY="195.0" prefHeight="25.0" prefWidth="175.0" />
+      <TextField fx:id="titleField" layoutX="142.0" layoutY="48.0" prefHeight="25.0" prefWidth="175.0" />
+      <ComboBox fx:id="typeComboBox" layoutX="143.0" layoutY="86.0" prefHeight="25.0" prefWidth="175.0" promptText="Select type" />
+      <TextField fx:id="yearField" layoutX="142.0" layoutY="125.0" prefHeight="25.0" prefWidth="175.0" />
+      <ComboBox fx:id="sortComboBox" layoutX="143.0" layoutY="195.0" prefHeight="25.0" prefWidth="175.0" promptText="Sort by" />
       <Button layoutX="204.0" layoutY="224.0" mnemonicParsing="false" onAction="#search" text="Search" />
-      <Label layoutX="55.0" layoutY="48.0" text="Search Name:">
+      <Label layoutX="80.0" layoutY="48.0" text="Title">
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
       </Label>
-      <TextField layoutX="142.0" layoutY="162.0" prefHeight="25.0" prefWidth="175.0" />
+      <TextField fx:id="keywordField" layoutX="142.0" layoutY="162.0" prefHeight="25.0" prefWidth="175.0" />
       <Label layoutX="77.0" layoutY="85.0" text="Type:">
          <padding>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -57,5 +57,6 @@
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
       </Label>
+      <Button layoutX="613.0" layoutY="492.0" mnemonicParsing="false" onAction="#clear" text="Clear Search" />
    </children>
 </AnchorPane>

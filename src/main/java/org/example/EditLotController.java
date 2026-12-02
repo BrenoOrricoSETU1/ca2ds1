@@ -46,7 +46,7 @@ public class EditLotController {
         for(AuctionLot lot : App.auctionSystem.getAllLots()){
             selectLotComboBox.getItems().add(lot.getLotId() + " - " + lot.getTitle());
         }
-        selectLotComboBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
+        selectTypeComboBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
     }
 
     //display details of the selected lot

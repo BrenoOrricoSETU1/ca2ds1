@@ -1,6 +1,8 @@
 package org.example;
 
 import javafx.event.ActionEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -215,6 +217,18 @@ public class AuctionLotDetailsController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void selectLotById(String lotId){
+        for (String item : selectLotComboBox.getItems()) {
+            if(item.startsWith(lotId + " - ")){
+                selectLotComboBox.setValue(item);
+                selectLot();
+                return;
+            }
+        }
+    }
+
     @FXML
     private void openEditLot() {
         try {
