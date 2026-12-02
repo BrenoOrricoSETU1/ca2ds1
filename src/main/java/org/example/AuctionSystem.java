@@ -1,7 +1,13 @@
 package org.example;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.io.xml.DomDriver;
 
 public class AuctionSystem implements Serializable {
 
@@ -218,5 +224,57 @@ public class AuctionSystem implements Serializable {
             return "";
         }
         return type.trim().toLowerCase();
+    }
+
+    // ---------- Persistence (same approach as CA1: XStream to an XML file) ----------
+
+    // XStream set up to only load my own classes (and their arrays) plus LocalDateTime.
+    // Arrays are needed because HashTable stores its buckets in a HashNode[] array.
+    private XStream createXStream() {
+        XStream xstream = new XStream(new DomDriver());
+        xstream.addPermission(type -> {
+            if (type == null) {
+                return false;
+            }
+            Class<?> check = type;
+            while (check.isArray()) {
+                check = check.getComponentType();
+            }
+            return check.getName().startsWith("org.example.") || check == LocalDateTime.class;
+        });
+        return xstream;
+    }
+
+    // Saves the whole system (all hash tables and ID counters) to XML.
+    public void save(File file) throws IOException {
+        XStream xstream = createXStream();
+        try (FileWriter writer = new FileWriter(file)) {
+            xstream.toXML(this, writer);
+        }
+    }
+
+    // Loads the whole system from XML, replacing the current data.
+    // The fields are copied across so App.auctionSystem stays the same object.
+    public void load(File file) {
+        XStream xstream = createXStream();
+        AuctionSystem loaded = (AuctionSystem) xstream.fromXML(file);
+        this.lots = loaded.lots;
+        this.bidders = loaded.bidders;
+        this.bids = loaded.bids;
+        this.lotsByType = loaded.lotsByType;
+        this.nextLotNumber = loaded.nextLotNumber;
+        this.nextBidderNumber = loaded.nextBidderNumber;
+        this.nextBidNumber = loaded.nextBidNumber;
+    }
+
+    // Clears all data back to an empty system.
+    public void reset() {
+        lots = new HashTable<>();
+        bidders = new HashTable<>();
+        bids = new HashTable<>();
+        lotsByType = new HashTable<>();
+        nextLotNumber = 1;
+        nextBidderNumber = 1;
+        nextBidNumber = 1;
     }
 }
