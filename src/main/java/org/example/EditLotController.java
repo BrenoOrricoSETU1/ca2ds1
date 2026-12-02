@@ -76,7 +76,18 @@ public class EditLotController {
 
         //keep and display image of lot on right side
         imagePath = lot.getImageUrl();
+        lotImageView.setImage(null);
         if(imagePath != null && !imagePath.isEmpty()){
+
+            try{
+                if(imagePath.startsWith("/images/")){
+                    lotImageView.setImage(new Image(getClass().getResourceAsStream(imagePath)));
+                } else{
+                    lotImageView.setImage(new Image(imagePath));
+                }
+            } catch (Exception e){
+                System.out.println("could not load image: " + imagePath);
+            }
             lotImageView.setImage(new Image(imagePath));
         } else{
             lotImageView.setImage(null);

@@ -53,11 +53,11 @@ public class SearchBidderController {
         sortComboBox.setValue("Name A-Z");
 
         //set up table columns
-        bidderIdColumn.setCellValueFactory(new PropertyValueFactory<>("bidderId"));
-        nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        addressColumn.setCellValueFactory(new PropertyValueFactory<>("address"));
-        phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
-        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+        bidderIdColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getBidderId()));
+        nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        addressColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAddress()));
+        phoneColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getPhone()));
+        emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
 
         //disable JavaFx build-in sorting
         bidderIdColumn.setSortable(false);
@@ -105,7 +105,6 @@ public class SearchBidderController {
         else if("Address Z-A".equals(sortOption)){
             results = Sorter.sortBidders(results, "address", false);
         }
-
         //display sorted search results
         bidderTable.getItems().clear();
         for(Bidder bidder : results){

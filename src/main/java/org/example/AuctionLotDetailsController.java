@@ -97,10 +97,17 @@ public class AuctionLotDetailsController {
         descriptionTextArea.setText(lot.getDescription());
 
         //Display image
-        if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()){
-            imageViewLot.setImage(new Image(lot.getImageUrl()));
-        } else{
-            imageViewLot.setImage(null);
+        imageViewLot.setImage(null);
+        if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()) {
+            try {
+                if (lot.getImageUrl().startsWith("/images/")) {
+                    imageViewLot.setImage(new Image(getClass().getResourceAsStream(lot.getImageUrl())));
+                } else {
+                    imageViewLot.setImage(new Image(lot.getImageUrl()));
+                }
+            } catch (Exception e) {
+                System.out.println("could not load image" + lot.getImageUrl());
+            }
         }
 
         //show current bid
@@ -225,6 +232,29 @@ public class AuctionLotDetailsController {
                 selectLotComboBox.setValue(item);
                 selectLot();
                 return;
+            }
+        }
+    }
+
+
+    @FXML
+    private void viewBidderDetails(MouseEvent event) {
+        if(event.getClickCount() == 2){
+            Bid bid = bidHistoryTable.getSelectionModel().getSelectedItem();
+            if(bid == null){
+                return;
+            }
+
+            try{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("bidDetails.fxml"));
+                Parent page = loader.load();
+
+                BidderDetailsController controller = loader.getController();
+                controller.selectBidderById(bid.getBidderId());
+                BorderPane mainPane = (BorderPane) bidHistoryTable.getScene().getRoot();
+                mainPane.setCenter(page);
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
     }

@@ -12,6 +12,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLOutput;
 import java.time.LocalDateTime;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.input.MouseEvent;
 
 public class BidderDetailsController {
 
@@ -49,7 +51,7 @@ public class BidderDetailsController {
     private TableColumn<Bid, Double> amountColumn;
 
     @FXML
-    private TableColumn<Bid, LocalDateTime> dateTimeColumn;
+    private TableColumn<Bid, String> dateTimeColumn;
 
     @FXML
     private TableColumn<Bid, String> resultColumn;
@@ -86,12 +88,12 @@ public class BidderDetailsController {
 
     @FXML
     private void selectBidder(){
-        if(selectBidderComboBox.getItems() == null){
+        if(selectBidderComboBox.getValue() == null){
             return;
         }
 
         //get id of selected bidder
-        String bidderId = selectBidderComboBox.getValue().split(" - ")[0];
+        String bidderId = selectBidderComboBox.getValue().split(" - ")[1];
 
         //find the bidder using auction system hashing
         Bidder bidder = App.auctionSystem.getBidder(bidderId);
@@ -106,6 +108,9 @@ public class BidderDetailsController {
 
         //clear previous bidder's history
         bidHistoryTable.getItems().clear();
+
+        //sort from oldest to newest
+        CustomLinkedList<Bid> sortedBids = Sorter.sortBidsByDateAscending(bidder.getBids());
 
         //display all bids made by the selected bidder
         for(Bid bid : bidder.getBids()){
@@ -124,8 +129,6 @@ public class BidderDetailsController {
         }
     }
 
-
-
     @FXML
     private void backToMain() {
         try {
@@ -140,6 +143,29 @@ public class BidderDetailsController {
 
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void viewLotDetails(MouseEvent event) {
+        if(event.getClickCount() == 2){
+            Bid bid = bidHistoryTable.getSelectionModel().getSelectedItem();
+            if(bid == null){
+                return;
+            }
+
+            try{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("auctionLotDetails.fxml"));
+                Parent page = loader.load();
+                AuctionLotDetailsController controller = loader.getController();
+
+                controller.selectLotById(bid.getLotId());
+
+                BorderPane mainPane = (BorderPane) bidHistoryTable.getScene().getRoot();
+                mainPane.setCenter(page);
+            } catch(IOException e){
+                e.printStackTrace();
+            }
         }
     }
 

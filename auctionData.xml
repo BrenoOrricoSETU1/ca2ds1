@@ -10,7 +10,7 @@
           <type>Furniture</type>
           <year>1880</year>
           <price>200.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/victorianchair.jpeg</imageUrl>
           <sold>true</sold>
           <saleDate>2026-11-20T10:00:00</saleDate>
           <finalPrice>260.0</finalPrice>
@@ -59,7 +59,7 @@
           <type>Furniture</type>
           <year>1795</year>
           <price>1200.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/mahoganytable.jpg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>
@@ -87,7 +87,7 @@
           <type>Collectables</type>
           <year>1968</year>
           <price>120.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/irishcoins.jpeg</imageUrl>
           <sold>true</sold>
           <saleDate>2026-11-27T10:00:00</saleDate>
           <finalPrice>140.0</finalPrice>
@@ -125,7 +125,7 @@
             <type>Furniture</type>
             <year>1950</year>
             <price>90.0</price>
-            <imageUrl></imageUrl>
+            <imageUrl>/images/rockingchair.jpeg</imageUrl>
             <sold>false</sold>
             <finalPrice>0.0</finalPrice>
             <bids>
@@ -143,7 +143,7 @@
           <type>Other</type>
           <year>1900</year>
           <price>300.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/brassclock.jpg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>
@@ -180,7 +180,7 @@
             <type>Ceramics</type>
             <year>1700</year>
             <price>500.0</price>
-            <imageUrl></imageUrl>
+            <imageUrl>/images/stylevase.jpg</imageUrl>
             <sold>false</sold>
             <finalPrice>0.0</finalPrice>
             <bids>
@@ -229,7 +229,7 @@
           <type>Ceramics</type>
           <year>1925</year>
           <price>350.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/belleek.jpg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>
@@ -246,7 +246,7 @@
           <type>Art</type>
           <year>1962</year>
           <price>800.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/galwaybayatdusk.jpeg</imageUrl>
           <sold>true</sold>
           <saleDate>2026-11-24T10:00:00</saleDate>
           <finalPrice>900.0</finalPrice>
@@ -285,7 +285,7 @@
           <type>Art</type>
           <year>1985</year>
           <price>150.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/dublinstreetscene.jpeg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>
@@ -302,7 +302,7 @@
           <type>Jewellery</type>
           <year>1910</year>
           <price>250.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/celticbrooch.jpg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>
@@ -319,7 +319,7 @@
           <type>Jewellery</type>
           <year>1970</year>
           <price>400.0</price>
-          <imageUrl></imageUrl>
+          <imageUrl>/images/claddaghring.jpg</imageUrl>
           <sold>false</sold>
           <finalPrice>0.0</finalPrice>
           <bids>

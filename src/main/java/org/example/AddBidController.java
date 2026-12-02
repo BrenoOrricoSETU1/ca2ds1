@@ -71,11 +71,20 @@ public class AddBidController {
 
         //Display the title of the lot
         lotTitleLabel.setText(lot.getTitle());
+
         //Display image of the lot
-        if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()){
-            lotImage.setImage(new Image(lot.getImageUrl()));
-        } else{
-            lotImage.setImage(null);
+        lotImage.setImage(null);
+        if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()) {
+
+            try {
+                if (lot.getImageUrl().startsWith("/images/")) {
+                    lotImage.setImage(new Image(getClass().getResourceAsStream(lot.getImageUrl())));
+                } else {
+                    lotImage.setImage(new Image(lot.getImageUrl()));
+                }
+            } catch (Exception e) {
+                System.out.println("Could not load image: " + lot.getImageUrl());
+            }
         }
 
         //Get and display the highest bid
@@ -136,6 +145,16 @@ public class AddBidController {
             }
         } catch(NumberFormatException e){
             feedbackLabel.setText("Invalid bid amount. Please, enter a amount greater than 0");
+        }
+    }
+
+    public void selectLotById(String lotId){
+        for(String item : selectLotComboBox.getItems()){
+            if(item.startsWith(lotId + " - ")){
+                selectLotComboBox.setValue(item);
+                selectLot();
+                return;
+            }
         }
     }
 

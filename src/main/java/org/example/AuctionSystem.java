@@ -282,27 +282,27 @@ public class AuctionSystem implements Serializable {
     // several days so the bid listings have something to sort.
     public void addSampleData() {
         AuctionLot chair = addLot("Victorian Oak Chair", "Carved oak dining chair with original leather seat",
-                "Furniture", 1880, 200, "");
+                "Furniture", 1880, 200, "/images/victorianchair.jpeg");
         AuctionLot table = addLot("Georgian Mahogany Table", "Mahogany drop-leaf table, seats six",
-                "Furniture", 1795, 1200, "");
+                "Furniture", 1795, 1200, "/images/mahoganytable.jpg");
         addLot("Pine Rocking Chair", "Rustic pine rocking chair, lightly restored",
-                "Furniture", 1950, 90, "");
+                "Furniture", 1950, 90, "/images/rockingchair.jpeg");
         AuctionLot vase = addLot("Blue Ming Style Vase", "Hand painted blue and white porcelain vase",
-                "Ceramics", 1700, 500, "");
+                "Ceramics", 1700, 500, "/images/stylevase.jpg");
         addLot("Belleek Tea Set", "Six piece Belleek porcelain tea set with shamrock pattern",
-                "Ceramics", 1925, 350, "");
+                "Ceramics", 1925, 350, "/images/belleek.jpg");
         AuctionLot painting = addLot("Galway Bay at Dusk", "Oil on canvas landscape of Galway Bay",
-                "Art", 1962, 800, "");
+                "Art", 1962, 800, "/images/galwaybayatdusk.jpeg");
         addLot("Dublin Street Scene", "Framed lithograph print of Grafton Street",
-                "Art", 1985, 150, "");
+                "Art", 1985, 150, "/images/dublinstreetscene.jpeg");
         addLot("Silver Celtic Brooch", "Sterling silver Tara brooch replica",
-                "Jewellery", 1910, 250, "");
+                "Jewellery", 1910, 250, "/images/celticbrooch.jpg");
         AuctionLot ring = addLot("Gold Claddagh Ring", "18ct gold Claddagh ring",
-                "Jewellery", 1970, 400, "");
+                "Jewellery", 1970, 400, "/images/claddaghring.jpeg");
         AuctionLot coins = addLot("Irish Pre-Decimal Coin Set", "Complete set of Irish pre-decimal coins in case",
-                "Collectables", 1968, 120, "");
+                "Collectables", 1968, 120, "/images/irishcoins.jpeg");
         AuctionLot clock = addLot("Brass Carriage Clock", "Brass carriage clock with key, in working order",
-                "Other", 1900, 300, "");
+                "Other", 1900, 300, "/images/brassclock.jpg");
 
         Bidder mary = addBidder("Mary Murphy", "5 Main St, Cork", "0871112222", "mary@example.com");
         Bidder john = addBidder("John Byrne", "8 Park Ave, Dublin", "0863334444", "john@example.com");
