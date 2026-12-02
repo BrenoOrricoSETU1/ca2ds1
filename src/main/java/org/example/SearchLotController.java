@@ -91,6 +91,13 @@ public class SearchLotController {
 
         //display all lots when page opens
         search();
+
+        //auto search
+        titleField.textProperty().addListener((observable, oldValue, newValue) -> search());
+        yearField.textProperty().addListener((observable, oldValue, newValue) -> search());
+        keywordField.textProperty().addListener((observable, oldValue, newValue) -> search());
+        typeComboBox.valueProperty().addListener((observable, oldValue, newValue) -> search());
+        sortComboBox.valueProperty().addListener((observable, oldValue, newValue) -> search());
     }
 
     @FXML

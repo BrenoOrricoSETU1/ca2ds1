@@ -93,7 +93,7 @@ public class AuctionLotDetailsController {
         titleLabel.setText(lot.getTitle());
         typeLabel.setText(lot.getType());
         yearLabel.setText(String.valueOf(lot.getYear()));
-        priceLabel.setText("€ " + lot.getPrice());
+        priceLabel.setText("Guide price: € " + lot.getPrice());
         descriptionTextArea.setText(lot.getDescription());
 
         //Display image
@@ -115,7 +115,7 @@ public class AuctionLotDetailsController {
         if(highestBid == null){
             currentBidLabel.setText("No bids yet");
         } else{
-            currentBidLabel.setText("€ " + highestBid.getAmount());
+            currentBidLabel.setText("Current bid: € " + highestBid.getAmount());
         }
 
         //show status
@@ -247,7 +247,7 @@ public class AuctionLotDetailsController {
             }
 
             try{
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("bidDetails.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("bidderDetails.fxml"));
                 Parent page = loader.load();
 
                 BidderDetailsController controller = loader.getController();

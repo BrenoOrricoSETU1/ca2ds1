@@ -68,6 +68,11 @@ public class SearchBidderController {
 
         //displaying all bidders
         search();
+
+        //auto search
+        nameField.textProperty().addListener((observable, oldValue, newValue) -> search());
+        addressField.textProperty().addListener((observable, oldValue, newValue) -> search());
+        sortComboBox.valueProperty().addListener((observable, oldValue, newValue) -> search());
     }
 
     @FXML
