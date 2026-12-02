@@ -28,6 +28,10 @@ public class AddBidController {
     @FXML
     private Label currentBidLabel;
 
+    //Current bid shown again in the lot panel on the right
+    @FXML
+    private Label lotCurrentBidLabel;
+
     @FXML
     private ImageView lotImage;
 
@@ -43,7 +47,7 @@ public class AddBidController {
     @FXML
     private void initialize() {
         for(AuctionLot lot : App.auctionSystem.getAllLots()){
-            selectLotComboBox.getItems().add(lot.getLotId());
+            selectLotComboBox.getItems().add(lot.getLotId() + " - " + lot.getTitle());
         }
         for(Bidder bidder : App.auctionSystem.getAllBidders()){
             selectBidderComboBox.getItems().add(bidder.getBidderId() + " - " + bidder.getName());
@@ -76,11 +80,14 @@ public class AddBidController {
 
         //Get and display the highest bid
         Bid highestBid = lot.getHighestBid();
+        String currentBid;
         if(highestBid == null){
-            currentBidLabel.setText("No bids yet");
+            currentBid = "No bids yet";
         } else{
-            currentBidLabel.setText("€ " + highestBid.getAmount());
+            currentBid = String.format("€ %.2f", highestBid.getAmount());
         }
+        currentBidLabel.setText(currentBid);
+        lotCurrentBidLabel.setText("Current Bid: " + currentBid);
 
         //Display lot status
         if(lot.isSold()){

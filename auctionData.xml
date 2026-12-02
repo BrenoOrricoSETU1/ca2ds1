@@ -1,0 +1,664 @@
+<org.example.AuctionSystem>
+  <lots>
+    <table>
+      <org.example.HashTable_-HashNode>
+        <key>LOT1</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT1</lotId>
+          <title>Victorian Oak Chair</title>
+          <description>Carved oak dining chair with original leather seat</description>
+          <type>Furniture</type>
+          <year>1880</year>
+          <price>200.0</price>
+          <imageUrl></imageUrl>
+          <sold>true</sold>
+          <saleDate>2026-11-20T10:00:00</saleDate>
+          <finalPrice>260.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID1</bidId>
+                <lotId>LOT1</lotId>
+                <bidderId>BIDDER2</bidderId>
+                <amount>210.0</amount>
+                <dateTime>2026-11-18T10:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+              <next>
+                <data class="org.example.Bid">
+                  <bidId>BID2</bidId>
+                  <lotId>LOT1</lotId>
+                  <bidderId>BIDDER3</bidderId>
+                  <amount>230.0</amount>
+                  <dateTime>2026-11-18T15:00:00</dateTime>
+                  <accepted>false</accepted>
+                </data>
+                <next>
+                  <data class="org.example.Bid">
+                    <bidId>BID3</bidId>
+                    <lotId>LOT1</lotId>
+                    <bidderId>BIDDER1</bidderId>
+                    <amount>260.0</amount>
+                    <dateTime>2026-11-19T10:00:00</dateTime>
+                    <accepted>true</accepted>
+                  </data>
+                </next>
+              </next>
+            </head>
+            <tail reference="../head/next/next"/>
+            <size>3</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT2</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT2</lotId>
+          <title>Georgian Mahogany Table</title>
+          <description>Mahogany drop-leaf table, seats six</description>
+          <type>Furniture</type>
+          <year>1795</year>
+          <price>1200.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID12</bidId>
+                <lotId>LOT2</lotId>
+                <bidderId>BIDDER2</bidderId>
+                <amount>1250.0</amount>
+                <dateTime>2026-11-28T10:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+            </head>
+            <tail reference="../head"/>
+            <size>1</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT10</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT10</lotId>
+          <title>Irish Pre-Decimal Coin Set</title>
+          <description>Complete set of Irish pre-decimal coins in case</description>
+          <type>Collectables</type>
+          <year>1968</year>
+          <price>120.0</price>
+          <imageUrl></imageUrl>
+          <sold>true</sold>
+          <saleDate>2026-11-27T10:00:00</saleDate>
+          <finalPrice>140.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID10</bidId>
+                <lotId>LOT10</lotId>
+                <bidderId>BIDDER5</bidderId>
+                <amount>125.0</amount>
+                <dateTime>2026-11-26T10:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+              <next>
+                <data class="org.example.Bid">
+                  <bidId>BID11</bidId>
+                  <lotId>LOT10</lotId>
+                  <bidderId>BIDDER4</bidderId>
+                  <amount>140.0</amount>
+                  <dateTime>2026-11-26T13:00:00</dateTime>
+                  <accepted>true</accepted>
+                </data>
+              </next>
+            </head>
+            <tail reference="../head/next"/>
+            <size>2</size>
+          </bids>
+        </value>
+        <next>
+          <key>LOT3</key>
+          <value class="org.example.AuctionLot">
+            <lotId>LOT3</lotId>
+            <title>Pine Rocking Chair</title>
+            <description>Rustic pine rocking chair, lightly restored</description>
+            <type>Furniture</type>
+            <year>1950</year>
+            <price>90.0</price>
+            <imageUrl></imageUrl>
+            <sold>true</sold>
+            <saleDate>2026-12-02T12:27:02.8911168</saleDate>
+            <finalPrice>160.0</finalPrice>
+            <bids>
+              <head>
+                <data class="org.example.Bid">
+                  <bidId>BID15</bidId>
+                  <lotId>LOT3</lotId>
+                  <bidderId>BIDDER1</bidderId>
+                  <amount>160.0</amount>
+                  <dateTime>2026-12-02T12:26:37.9223258</dateTime>
+                  <accepted>true</accepted>
+                </data>
+              </head>
+              <tail reference="../head"/>
+              <size>1</size>
+            </bids>
+          </value>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT11</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT11</lotId>
+          <title>Brass Carriage Clock</title>
+          <description>Brass carriage clock with key, in working order</description>
+          <type>Other</type>
+          <year>1900</year>
+          <price>300.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID13</bidId>
+                <lotId>LOT11</lotId>
+                <bidderId>BIDDER1</bidderId>
+                <amount>310.0</amount>
+                <dateTime>2026-11-29T10:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+              <next>
+                <data class="org.example.Bid">
+                  <bidId>BID14</bidId>
+                  <lotId>LOT11</lotId>
+                  <bidderId>BIDDER5</bidderId>
+                  <amount>350.0</amount>
+                  <dateTime>2026-11-30T10:00:00</dateTime>
+                  <accepted>false</accepted>
+                </data>
+              </next>
+            </head>
+            <tail reference="../head/next"/>
+            <size>2</size>
+          </bids>
+        </value>
+        <next>
+          <key>LOT4</key>
+          <value class="org.example.AuctionLot">
+            <lotId>LOT4</lotId>
+            <title>Blue Ming Style Vase</title>
+            <description>Hand painted blue and white porcelain vase</description>
+            <type>Ceramics</type>
+            <year>1700</year>
+            <price>500.0</price>
+            <imageUrl></imageUrl>
+            <sold>false</sold>
+            <finalPrice>0.0</finalPrice>
+            <bids>
+              <head>
+                <data class="org.example.Bid">
+                  <bidId>BID4</bidId>
+                  <lotId>LOT4</lotId>
+                  <bidderId>BIDDER4</bidderId>
+                  <amount>520.0</amount>
+                  <dateTime>2026-11-20T10:00:00</dateTime>
+                  <accepted>false</accepted>
+                </data>
+                <next>
+                  <data class="org.example.Bid">
+                    <bidId>BID5</bidId>
+                    <lotId>LOT4</lotId>
+                    <bidderId>BIDDER5</bidderId>
+                    <amount>560.0</amount>
+                    <dateTime>2026-11-21T10:00:00</dateTime>
+                    <accepted>false</accepted>
+                  </data>
+                  <next>
+                    <data class="org.example.Bid">
+                      <bidId>BID6</bidId>
+                      <lotId>LOT4</lotId>
+                      <bidderId>BIDDER4</bidderId>
+                      <amount>600.0</amount>
+                      <dateTime>2026-11-22T10:00:00</dateTime>
+                      <accepted>false</accepted>
+                    </data>
+                  </next>
+                </next>
+              </head>
+              <tail reference="../head/next/next"/>
+              <size>3</size>
+            </bids>
+          </value>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT5</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT5</lotId>
+          <title>Belleek Tea Set</title>
+          <description>Six piece Belleek porcelain tea set with shamrock pattern</description>
+          <type>Ceramics</type>
+          <year>1925</year>
+          <price>350.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <size>0</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT6</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT6</lotId>
+          <title>Galway Bay at Dusk</title>
+          <description>Oil on canvas landscape of Galway Bay</description>
+          <type>Art</type>
+          <year>1962</year>
+          <price>800.0</price>
+          <imageUrl></imageUrl>
+          <sold>true</sold>
+          <saleDate>2026-11-24T10:00:00</saleDate>
+          <finalPrice>900.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID7</bidId>
+                <lotId>LOT6</lotId>
+                <bidderId>BIDDER1</bidderId>
+                <amount>820.0</amount>
+                <dateTime>2026-11-21T12:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+              <next>
+                <data class="org.example.Bid">
+                  <bidId>BID8</bidId>
+                  <lotId>LOT6</lotId>
+                  <bidderId>BIDDER3</bidderId>
+                  <amount>900.0</amount>
+                  <dateTime>2026-11-23T10:00:00</dateTime>
+                  <accepted>true</accepted>
+                </data>
+              </next>
+            </head>
+            <tail reference="../head/next"/>
+            <size>2</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT7</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT7</lotId>
+          <title>Dublin Street Scene</title>
+          <description>Framed lithograph print of Grafton Street</description>
+          <type>Art</type>
+          <year>1985</year>
+          <price>150.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <size>0</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT8</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT8</lotId>
+          <title>Silver Celtic Brooch</title>
+          <description>Sterling silver Tara brooch replica</description>
+          <type>Jewellery</type>
+          <year>1910</year>
+          <price>250.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <size>0</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>LOT9</key>
+        <value class="org.example.AuctionLot">
+          <lotId>LOT9</lotId>
+          <title>Gold Claddagh Ring</title>
+          <description>18ct gold Claddagh ring</description>
+          <type>Jewellery</type>
+          <year>1970</year>
+          <price>400.0</price>
+          <imageUrl></imageUrl>
+          <sold>false</sold>
+          <finalPrice>0.0</finalPrice>
+          <bids>
+            <head>
+              <data class="org.example.Bid">
+                <bidId>BID9</bidId>
+                <lotId>LOT9</lotId>
+                <bidderId>BIDDER2</bidderId>
+                <amount>420.0</amount>
+                <dateTime>2026-11-25T10:00:00</dateTime>
+                <accepted>false</accepted>
+              </data>
+            </head>
+            <tail reference="../head"/>
+            <size>1</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+    </table>
+    <size>11</size>
+  </lots>
+  <bidders>
+    <table>
+      <org.example.HashTable_-HashNode>
+        <key>BIDDER4</key>
+        <value class="org.example.Bidder">
+          <bidderId>BIDDER4</bidderId>
+          <name>Sean O&apos;Brien</name>
+          <address>3 Church Lane, Waterford</address>
+          <phone>0837778888</phone>
+          <email>sean@example.com</email>
+          <bids>
+            <head>
+              <data class="org.example.Bid" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/data"/>
+              <next>
+                <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/next/data"/>
+                <next>
+                  <data class="org.example.Bid" reference="../../../../../../../../../lots/table/org.example.HashTable_-HashNode[3]/value/bids/head/next/data"/>
+                </next>
+              </next>
+            </head>
+            <tail reference="../head/next/next"/>
+            <size>3</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BIDDER5</key>
+        <value class="org.example.Bidder">
+          <bidderId>BIDDER5</bidderId>
+          <name>Niamh Walsh</name>
+          <address>14 Strand St, Dublin</address>
+          <phone>0899990000</phone>
+          <email>niamh@example.com</email>
+          <bids>
+            <head>
+              <data class="org.example.Bid" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/data"/>
+              <next>
+                <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[3]/value/bids/head/data"/>
+                <next>
+                  <data class="org.example.Bid" reference="../../../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/value/bids/head/next/data"/>
+                </next>
+              </next>
+            </head>
+            <tail reference="../head/next/next"/>
+            <size>3</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <org.example.HashTable_-HashNode>
+        <key>BIDDER1</key>
+        <value class="org.example.Bidder">
+          <bidderId>BIDDER1</bidderId>
+          <name>Mary Murphy</name>
+          <address>5 Main St, Cork</address>
+          <phone>0871112222</phone>
+          <email>mary@example.com</email>
+          <bids>
+            <head>
+              <data class="org.example.Bid" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/next/next/data"/>
+              <next>
+                <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[6]/value/bids/head/data"/>
+                <next>
+                  <data class="org.example.Bid" reference="../../../../../../../../../lots/table/org.example.HashTable_-HashNode[4]/value/bids/head/data"/>
+                  <next>
+                    <data class="org.example.Bid" reference="../../../../../../../../../../lots/table/org.example.HashTable_-HashNode[3]/next/value/bids/head/data"/>
+                  </next>
+                </next>
+              </next>
+            </head>
+            <tail reference="../head/next/next/next"/>
+            <size>4</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BIDDER2</key>
+        <value class="org.example.Bidder">
+          <bidderId>BIDDER2</bidderId>
+          <name>John Byrne</name>
+          <address>8 Park Ave, Dublin</address>
+          <phone>0863334444</phone>
+          <email>john@example.com</email>
+          <bids>
+            <head>
+              <data class="org.example.Bid" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/data"/>
+              <next>
+                <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[9]/value/bids/head/data"/>
+                <next>
+                  <data class="org.example.Bid" reference="../../../../../../../../../lots/table/org.example.HashTable_-HashNode[2]/value/bids/head/data"/>
+                </next>
+              </next>
+            </head>
+            <tail reference="../head/next/next"/>
+            <size>3</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BIDDER3</key>
+        <value class="org.example.Bidder">
+          <bidderId>BIDDER3</bidderId>
+          <name>Aoife Kelly</name>
+          <address>22 Quay Rd, Galway</address>
+          <phone>0855556666</phone>
+          <email>aoife@example.com</email>
+          <bids>
+            <head>
+              <data class="org.example.Bid" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/next/data"/>
+              <next>
+                <data class="org.example.Bid" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[6]/value/bids/head/next/data"/>
+              </next>
+            </head>
+            <tail reference="../head/next"/>
+            <size>2</size>
+          </bids>
+        </value>
+      </org.example.HashTable_-HashNode>
+    </table>
+    <size>5</size>
+  </bidders>
+  <bids>
+    <table>
+      <null/>
+      <null/>
+      <null/>
+      <org.example.HashTable_-HashNode>
+        <key>BID10</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[3]/value/bids/head/data"/>
+        <next>
+          <key>BID1</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID11</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[3]/value/bids/head/next/data"/>
+        <next>
+          <key>BID2</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/next/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID12</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[2]/value/bids/head/data"/>
+        <next>
+          <key>BID3</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode/value/bids/head/next/next/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID13</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[4]/value/bids/head/data"/>
+        <next>
+          <key>BID4</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID14</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[4]/value/bids/head/next/data"/>
+        <next>
+          <key>BID5</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID15</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[3]/next/value/bids/head/data"/>
+        <next>
+          <key>BID6</key>
+          <value class="org.example.Bid" reference="../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value/bids/head/next/next/data"/>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID7</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[6]/value/bids/head/data"/>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID8</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[6]/value/bids/head/next/data"/>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>BID9</key>
+        <value class="org.example.Bid" reference="../../../../lots/table/org.example.HashTable_-HashNode[9]/value/bids/head/data"/>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+      <null/>
+    </table>
+    <size>15</size>
+  </bids>
+  <lotsByType>
+    <table>
+      <org.example.HashTable_-HashNode>
+        <key>furniture</key>
+        <value class="org.example.CustomLinkedList">
+          <head>
+            <data class="org.example.AuctionLot" reference="../../../../../../lots/table/org.example.HashTable_-HashNode/value"/>
+            <next>
+              <data class="org.example.AuctionLot" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[2]/value"/>
+              <next>
+                <data class="org.example.AuctionLot" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[3]/next/value"/>
+              </next>
+            </next>
+          </head>
+          <tail reference="../head/next/next"/>
+          <size>3</size>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <org.example.HashTable_-HashNode>
+        <key>collectables</key>
+        <value class="org.example.CustomLinkedList">
+          <head>
+            <data class="org.example.AuctionLot" reference="../../../../../../lots/table/org.example.HashTable_-HashNode[3]/value"/>
+          </head>
+          <tail reference="../head"/>
+          <size>1</size>
+        </value>
+        <next>
+          <key>art</key>
+          <value class="org.example.CustomLinkedList">
+            <head>
+              <data class="org.example.AuctionLot" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[6]/value"/>
+              <next>
+                <data class="org.example.AuctionLot" reference="../../../../../../../../lots/table/org.example.HashTable_-HashNode[7]/value"/>
+              </next>
+            </head>
+            <tail reference="../head/next"/>
+            <size>2</size>
+          </value>
+        </next>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <null/>
+      <null/>
+      <org.example.HashTable_-HashNode>
+        <key>ceramics</key>
+        <value class="org.example.CustomLinkedList">
+          <head>
+            <data class="org.example.AuctionLot" reference="../../../../../../lots/table/org.example.HashTable_-HashNode[4]/next/value"/>
+            <next>
+              <data class="org.example.AuctionLot" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[5]/value"/>
+            </next>
+          </head>
+          <tail reference="../head/next"/>
+          <size>2</size>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <null/>
+      <org.example.HashTable_-HashNode>
+        <key>jewellery</key>
+        <value class="org.example.CustomLinkedList">
+          <head>
+            <data class="org.example.AuctionLot" reference="../../../../../../lots/table/org.example.HashTable_-HashNode[8]/value"/>
+            <next>
+              <data class="org.example.AuctionLot" reference="../../../../../../../lots/table/org.example.HashTable_-HashNode[9]/value"/>
+            </next>
+          </head>
+          <tail reference="../head/next"/>
+          <size>2</size>
+        </value>
+      </org.example.HashTable_-HashNode>
+      <null/>
+      <org.example.HashTable_-HashNode>
+        <key>other</key>
+        <value class="org.example.CustomLinkedList">
+          <head>
+            <data class="org.example.AuctionLot" reference="../../../../../../lots/table/org.example.HashTable_-HashNode[4]/value"/>
+          </head>
+          <tail reference="../head"/>
+          <size>1</size>
+        </value>
+      </org.example.HashTable_-HashNode>
+    </table>
+    <size>6</size>
+  </lotsByType>
+  <nextLotNumber>12</nextLotNumber>
+  <nextBidderNumber>6</nextBidderNumber>
+  <nextBidNumber>16</nextBidNumber>
+</org.example.AuctionSystem>
