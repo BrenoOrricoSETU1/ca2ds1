@@ -46,7 +46,7 @@ public class EditLotController {
         for(AuctionLot lot : App.auctionSystem.getAllLots()){
             selectLotComboBox.getItems().add(lot.getLotId() + " - " + lot.getTitle());
         }
-        selectLotComboBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
+        selectTypeComboBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
     }
 
     //display details of the selected lot
@@ -67,7 +67,7 @@ public class EditLotController {
 
         //display existing details of the lot in the fields
         titleField.setText(lot.getTitle());
-        selectTypeComboBox.setValue(lot.getTitle());
+        selectTypeComboBox.setValue(lot.getType());
         descriptionField.setText(lot.getDescription());
         priceField.setText(String.valueOf(lot.getPrice()));
 
@@ -76,7 +76,7 @@ public class EditLotController {
 
         //keep and display image of lot on right side
         imagePath = lot.getImageUrl();
-        if(imagePath == null && !imagePath.isEmpty()){
+        if(imagePath != null && !imagePath.isEmpty()){
             lotImageView.setImage(new Image(imagePath));
         } else{
             lotImageView.setImage(null);
@@ -134,7 +134,8 @@ public class EditLotController {
 
             //update existing lot
             if(App.auctionSystem.editLot(lotId, title, description, type, year, price, imagePath)){
-                int index = selectLotComboBox.getItems().indexOf(lotId);
+                //items look like "LOT1 - Title", so use the selected position rather than searching for the ID
+                int index = selectLotComboBox.getSelectionModel().getSelectedIndex();
                 selectLotComboBox.getItems().set(index, lotId + " - " + title);
                 selectLotComboBox.setValue(lotId + " - " + title);
                 feedbackLabel.setText("Successfully edited lot");

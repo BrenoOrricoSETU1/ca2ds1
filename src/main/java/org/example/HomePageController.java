@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.layout.BorderPane;
 import java.io.IOException;
 
@@ -91,6 +92,25 @@ public class HomePageController {
         } else {
             showMessage(Alert.AlertType.ERROR, "Could not load " + App.SAVE_FILE);
         }
+    }
+
+    // Replace everything in the system with the example lots, bidders and bids,
+    // the same way Load replaces everything with the save file
+    @FXML
+    private void loadSampleData(){
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setHeaderText(null);
+        confirm.setContentText("This will replace ALL current data with the sample data. Continue?");
+        if (confirm.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+
+        App.auctionSystem.loadSampleData();
+        mainPane.setCenter(null); // clear any open page so it doesn't show old data
+        showMessage(Alert.AlertType.INFORMATION, "Sample data loaded: "
+                + App.auctionSystem.getNumberOfLots() + " lots, "
+                + App.auctionSystem.getNumberOfBidders() + " bidders, "
+                + App.auctionSystem.getNumberOfBids() + " bids in the system");
     }
 
     private void showMessage(Alert.AlertType type, String message) {

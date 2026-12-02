@@ -14,9 +14,9 @@
    <children>
       <Label layoutX="336.0" layoutY="14.0" text="Add Bid" />
       <Separator layoutX="258.0" layoutY="30.0" prefWidth="200.0" />
-      <ComboBox fx:id="selectLotComboBox" layoutX="116.0" layoutY="84.0" prefHeight="28.0" prefWidth="160.0" promptText="Select Lot" />
+      <ComboBox fx:id="selectLotComboBox" layoutX="116.0" layoutY="84.0" onAction="#selectLot" prefHeight="28.0" prefWidth="160.0" promptText="Select Lot" />
       <ComboBox fx:id="selectBidderComboBox" layoutX="116.0" layoutY="142.0" prefHeight="28.0" prefWidth="160.0" promptText="Select Bidder" />
-      <Label fx:id="currentBidLabel" layoutX="116.0" layoutY="189.0" prefHeight="28.0" prefWidth="160.0" text="Label" />
+      <Label fx:id="currentBidLabel" layoutX="116.0" layoutY="189.0" prefHeight="28.0" prefWidth="160.0" text="" />
       <TextField fx:id="newBidField" layoutX="116.0" layoutY="231.0" prefHeight="28.0" prefWidth="160.0" />
       <Button layoutX="180.0" layoutY="266.0" mnemonicParsing="false" onAction="#addBid" text="Bid" />
       <Label layoutX="23.0" layoutY="84.0" prefHeight="28.0" prefWidth="70.0" text="Auction Lot:" />
@@ -31,7 +31,7 @@
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>
             </Label>
-            <Label fx:id="currentBidLabel" text="Current Bid">
+            <Label fx:id="lotCurrentBidLabel" text="Current Bid">
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                </padding>

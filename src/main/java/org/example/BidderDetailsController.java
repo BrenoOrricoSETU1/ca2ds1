@@ -56,7 +56,8 @@ public class BidderDetailsController {
     @FXML
     private void initialize() {
         for(Bidder bidder : App.auctionSystem.getAllBidders()){
-            selectBidderComboBox.getItems().add(bidder.getName() + " - ID: " + bidder.getBidderId());
+            //ID first so selectBidder() can read it back with split(" - ")[0]
+            selectBidderComboBox.getItems().add(bidder.getBidderId() + " - " + bidder.getName());
         }
 
         lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId"));
@@ -85,7 +86,7 @@ public class BidderDetailsController {
 
     @FXML
     private void selectBidder(){
-        if(selectBidderComboBox.getItems() == null){
+        if(selectBidderComboBox.getValue() == null){
             return;
         }
 

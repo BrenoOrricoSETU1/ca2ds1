@@ -59,7 +59,8 @@ public class AddBidderController {
         }
 
         //Adding Bidder to auction system
-        Bidder bidder = App.auctionSystem.addBidder(name,address,email,phone);
+        //Argument order must match addBidder(name, address, phone, email)
+        Bidder bidder = App.auctionSystem.addBidder(name, address, phone, email);
         feedbackLabel.setText("Successfully added bidder. ID: " + bidder.getBidderId() + " - Name: " + bidder.getName());
 
         //Clear the fields after adding the bidder
