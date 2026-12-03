@@ -144,7 +144,7 @@ public class HashTable<V> implements Serializable {
         table = new HashNode[oldTable.length * 2 + 1]; // keep size odd
         size = 0;
 
-        // Keys hash differently now, so put them all back in
+        // Keys hash differently now so put them all back in
         for (int i = 0; i < oldTable.length; i++) {
             HashNode<V> current = oldTable[i];
             while (current != null) {
