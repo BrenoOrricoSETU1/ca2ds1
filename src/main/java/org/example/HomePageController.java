@@ -1,20 +1,21 @@
 package org.example;
 
+import java.io.IOException;
+import java.util.Random;
+
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.geometry.Rectangle2D;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.layout.BorderPane;
-import java.io.IOException;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
-import java.util.Random;
 
 public class HomePageController {
     @FXML
@@ -60,7 +61,7 @@ public class HomePageController {
         displayRandomLots();
     }
 
-    // Show home page with fresh lots
+    // Show home page with new things
     private void goHome() {
         displayRandomLots();
         mainPane.setCenter(homeContent);

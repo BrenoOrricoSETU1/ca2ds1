@@ -1,18 +1,18 @@
-/* Shared colour palette for every page (same colours as the home page) */
+/* Colours */
 
 .root {
     -fx-background-color: linear-gradient(to bottom, #eef4fb, #dbe7f5);
-    -fx-accent: #e67e22;              /* selected rows / list items */
-    -fx-focus-color: #e67e22;         /* focus outline */
+    -fx-accent: #e67e22; /* selection */
+    -fx-focus-color: #e67e22; /* focus */
     -fx-faint-focus-color: #e67e2222;
-    -fx-text-box-border: #b9cde6;     /* text fields, combo boxes, date pickers */
+    -fx-text-box-border: #b9cde6; /* input borders */
 }
 
 .label {
     -fx-text-fill: #1f3b5c;
 }
 
-/* Page heading and the line under it */
+/* Page title */
 .page-title {
     -fx-font-size: 16px;
     -fx-font-weight: bold;
