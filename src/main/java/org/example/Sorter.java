@@ -1,8 +1,8 @@
 package org.example;
 public class Sorter {
 
-    // Sorts auction lots with selection sort by title, year, type / price
-    //changed to CustomLinks + inserAT method for the insertion
+    // Selection sort lots by title, year, type or price
+    // Uses CustomLinkedList
     public static CustomLinkedList<AuctionLot> sortLots(CustomLinkedList<AuctionLot> list, String sortBy, boolean ascending) {
         CustomLinkedList<AuctionLot> remaining = new CustomLinkedList<>();
         for (AuctionLot lot : list) {
@@ -53,7 +53,7 @@ public class Sorter {
         }
     }
 
-    // Sorts bidders with selection sort by name or address
+    // Selection sort bidders by name or address
     public static CustomLinkedList<Bidder> sortBidders(CustomLinkedList<Bidder> list, String sortBy, boolean ascending) {
         CustomLinkedList<Bidder> remaining = new CustomLinkedList<>();
         for (Bidder bidder : list) {
@@ -95,7 +95,7 @@ public class Sorter {
         }
     }
 
-    // Sorts bids  from highest amount to lowest
+    // Sort bids highest to lowest
     public static CustomLinkedList<Bid> sortBidsByAmountDescending(CustomLinkedList<Bid> list) {
         CustomLinkedList<Bid> sorted = new CustomLinkedList<>();
         for (Bid current : list) {
@@ -111,7 +111,7 @@ public class Sorter {
         return sorted;
     }
 
-    // Sorts bids with insertion sort from oldest to newest
+    // Insertion sort bids oldest to newest
     public static CustomLinkedList<Bid> sortBidsByDateAscending(CustomLinkedList<Bid> list) {
         CustomLinkedList<Bid> sorted = new CustomLinkedList<>();
         for (Bid current : list) {

@@ -43,7 +43,7 @@ public class AuctionSystem implements Serializable {
         return addBid(lotId, bidderId, amount, LocalDateTime.now());
     }
 
-    // Same as above but with a chosen date/time (used by the sample data so bids have different times)
+    // Same as above with a set time (for sample data)
     private Bid addBid(String lotId, String bidderId, double amount, LocalDateTime dateTime) {
         AuctionLot lot = getLot(lotId);
         Bidder bidder = getBidder(bidderId);
@@ -117,7 +117,7 @@ public class AuctionSystem implements Serializable {
         return sellLot(lotId, LocalDateTime.now());
     }
 
-    // Same as above but with a chosen sale date/time (used by the sample data)
+    // Same as above with a set sale time (for sample data)
     private boolean sellLot(String lotId, LocalDateTime when) {
         AuctionLot lot = getLot(lotId);
         if (lot == null) {
@@ -236,10 +236,9 @@ public class AuctionSystem implements Serializable {
         return type.trim().toLowerCase();
     }
 
-    // ---------- Persistence (same approach as CA1: XStream to an XML file) ----------
+    // ---------- Persistence (XStream to XML) ----------
 
-    // XStream set up to only load my own classes (and their arrays) plus LocalDateTime.
-    // Arrays are needed because HashTable stores its buckets in a HashNode[] array.
+    // XStream allows only our classes, their arrays (HashNode[]) and LocalDateTime
     private XStream createXStream() {
         XStream xstream = new XStream(new DomDriver());
         xstream.addPermission(type -> {
@@ -255,7 +254,7 @@ public class AuctionSystem implements Serializable {
         return xstream;
     }
 
-    // Saves the whole system (all hash tables and ID counters) to XML.
+    // Save whole system to XML
     public void save(File file) throws IOException {
         XStream xstream = createXStream();
         try (FileWriter writer = new FileWriter(file)) {
@@ -263,8 +262,7 @@ public class AuctionSystem implements Serializable {
         }
     }
 
-    // Loads the whole system from XML, replacing the current data.
-    // The fields are copied across so App.auctionSystem stays the same object.
+    // Load from XML into this same object
     public void load(File file) {
         XStream xstream = createXStream();
         AuctionSystem loaded = (AuctionSystem) xstream.fromXML(file);
@@ -277,9 +275,7 @@ public class AuctionSystem implements Serializable {
         this.nextBidNumber = loaded.nextBidNumber;
     }
 
-    // Adds example lots, bidders and bids for demos (same idea as CA1's addSampleData).
-    // Covers every lot type, a range of years, sold and unsold lots, and bids spread over
-    // several days so the bid listings have something to sort.
+    // Add demo lots, bidders and bids
     public void addSampleData() {
         AuctionLot chair = addLot("Victorian Oak Chair", "Carved oak dining chair with original leather seat",
                 "Furniture", 1880, 200, "/images/victorianchair.jpeg");
@@ -310,7 +306,7 @@ public class AuctionSystem implements Serializable {
         Bidder sean = addBidder("Sean O'Brien", "3 Church Lane, Waterford", "0837778888", "sean@example.com");
         Bidder niamh = addBidder("Niamh Walsh", "14 Strand St, Dublin", "0899990000", "niamh@example.com");
 
-        // Bids are placed over the last couple of weeks so they have different times
+        // Bids spread over recent weeks
         LocalDateTime start = LocalDateTime.now().minusDays(14).withHour(10).withMinute(0).withSecond(0).withNano(0);
 
         // Chair: three bids, then sold to Mary
@@ -342,16 +338,16 @@ public class AuctionSystem implements Serializable {
         addBid(clock.getLotId(), mary.getBidderId(), 310, start.plusDays(11));
         addBid(clock.getLotId(), niamh.getBidderId(), 350, start.plusDays(12));
 
-        // The rocking chair, tea set, print and brooch are left with no bids
+        // Rocking chair, tea set, print and brooch have no bids
     }
 
-    // Replaces all current data with the sample data (IDs start again from LOT1, BIDDER1, BID1).
+    // Replace all data with sample data
     public void loadSampleData() {
         reset();
         addSampleData();
     }
 
-    // Clears all data back to an empty system.
+    // Clear all data
     public void reset() {
         lots = new HashTable<>();
         bidders = new HashTable<>();

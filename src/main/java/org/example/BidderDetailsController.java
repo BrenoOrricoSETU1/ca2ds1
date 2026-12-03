@@ -66,7 +66,7 @@ public class BidderDetailsController {
         amountColumn.setCellValueFactory(new PropertyValueFactory<>("amount"));
         dateTimeColumn.setCellValueFactory(new PropertyValueFactory<>("formattedDateTime"));
 
-        //find the title of lot using its id
+        // Find lot title by ID
         lotTitleColumn.setCellValueFactory(cellData -> {
             Bid bid = cellData.getValue();
             AuctionLot lot = App.auctionSystem.getLot(bid.getLotId());
@@ -76,7 +76,7 @@ public class BidderDetailsController {
             return new SimpleStringProperty(lot.getTitle());
         });
 
-        //display if bid was accepted
+        // Show if bid was accepted
         resultColumn.setCellValueFactory(cellData ->{
             Bid bid = cellData.getValue();
             if(bid.isAccepted()){
@@ -92,10 +92,10 @@ public class BidderDetailsController {
             return;
         }
 
-        //get id of selected bidder
+        // Get selected bidder ID
         String bidderId = selectBidderComboBox.getValue().split(" - ")[1];
 
-        //find the bidder using auction system hashing
+        // Find bidder by hash
         Bidder bidder = App.auctionSystem.getBidder(bidderId);
         if(bidder == null){
             return;
@@ -106,19 +106,19 @@ public class BidderDetailsController {
         phoneField.setText(bidder.getPhone());
         emailField.setText(bidder.getEmail());
 
-        //clear previous bidder's history
+        // Clear previous history
         bidHistoryTable.getItems().clear();
 
-        //sort from oldest to newest
+        // Sort oldest to newest
         CustomLinkedList<Bid> sortedBids = Sorter.sortBidsByDateAscending(bidder.getBids());
 
-        //display all bids made by the selected bidder
+        // Show bidder's bids
         for(Bid bid : bidder.getBids()){
             bidHistoryTable.getItems().add(bid);
         }
     }
 
-    //select a bidder by id
+    // Select bidder by ID
     public void selectBidderById(String bidderId){
         for (String item : selectBidderComboBox.getItems()) {
             if(item.endsWith(" - " + bidderId)){

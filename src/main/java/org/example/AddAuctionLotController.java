@@ -44,13 +44,13 @@ public class AddAuctionLotController {
     @FXML
     private Button backButton;
 
-    //Adding type to auction type box
+    // Fill auction type box
     @FXML
     private void initialize() {
         selectTypeChoiceBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
     }
 
-    //Select an image from device instead of copy and past URL, more user-friendly
+    // Pick an image file from the device
     @FXML
     private void chooseImage(){
         FileChooser fileChooser = new FileChooser();
@@ -66,14 +66,14 @@ public class AddAuctionLotController {
         }
     }
 
-    //Validate the details entered by user and adding the lot
+    // Validate input and add the lot
     @FXML
     public void addLot(ActionEvent actionEvent) {
         String title = titleField.getText();
         String type = selectTypeChoiceBox.getValue();
         LocalDate date = selectDatePicker.getValue();
         String description = descriptionField.getText();
-        //Check that all fields are filled if not won't add
+        // Check all fields are filled
         if(title.isEmpty() ||
             type == null ||
             date == null ||
@@ -83,18 +83,18 @@ public class AddAuctionLotController {
                 feedbackLabel.setText("Please fill all the fields");
                 return;
         }
-        //Adding Lot
+        // Add lot
         try{
-            //Convert the price entered into a number
+            // Convert price to a number
             double price = Double.parseDouble(priceField.getText());
 
-            //Check if price is valid
+            // Check price is valid
             if(price <= 0){
                 feedbackLabel.setText("Invalid price. Price must be greater than zero.");
                 return;
                 }
 
-            //Get the year from the selected date
+            // Get year from selected date
             int year = date.getYear();
 
             App.auctionSystem.addLot(title, description, type, year, price, imagePath);

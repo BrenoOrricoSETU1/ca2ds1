@@ -5,7 +5,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-// Tests for the custom hash table (separate chaining)
+// Custom hash table tests (separate chaining)
 public class HashTableTest {
 
     private HashTable<String> table;
@@ -59,7 +59,7 @@ public class HashTableTest {
 
     @Test
     public void collidingKeysAreAllKept() {
-        // A tiny table forces keys to share buckets and resize several times
+        // Tiny table forces collisions and resizes
         HashTable<Integer> tiny = new HashTable<>(1);
         tiny.put("A", 1);
         tiny.put("B", 2);
@@ -72,7 +72,7 @@ public class HashTableTest {
     @Test
     public void removeFromChainHeadMiddleAndEnd() {
         HashTable<Integer> chained = new HashTable<>(1000);
-        // Find three keys in the same bucket so they form one chain
+        // Find three keys in one bucket
         String[] sameBucket = new String[3];
         int found = 0;
         int target = chained.hash("K0");
@@ -114,7 +114,7 @@ public class HashTableTest {
 
     @Test
     public void resizesWhenLoadFactorPassed() {
-        // 11 * 0.75 = 8.25, so the 9th item should make it grow to 23
+        // 11 * 0.75 = 8.25, so 9th item resizes to 23
         for (int i = 1; i <= 8; i++) {
             table.put("KEY" + i, "V" + i);
         }

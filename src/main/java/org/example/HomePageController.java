@@ -2,6 +2,7 @@ package org.example;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.geometry.Rectangle2D;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
@@ -19,7 +20,7 @@ public class HomePageController {
     @FXML
     private BorderPane mainPane;
 
-    //1st box
+    // 1st box
     @FXML
     private VBox lotBox1;
     @FXML private ImageView lotImageView1;
@@ -28,7 +29,7 @@ public class HomePageController {
     @FXML private Label currentBidLabel1;
     @FXML private Label priceLabel1;
 
-    //2nd box
+    // 2nd box
     @FXML
     private VBox lotBox2;
     @FXML private ImageView lotImageView2;
@@ -37,7 +38,7 @@ public class HomePageController {
     @FXML private Label currentBidLabel2;
     @FXML private Label priceLabel2;
 
-    //3rd box
+    // 3rd box
     @FXML
     private VBox lotBox3;
     @FXML private ImageView lotImageView3;
@@ -50,7 +51,7 @@ public class HomePageController {
     private AuctionLot randomLot2;
     private AuctionLot randomLot3;
 
-    //the home page content, kept so we can go back to it
+    // Home page content, kept for going back
     private javafx.scene.Node homeContent;
 
     @FXML
@@ -59,17 +60,17 @@ public class HomePageController {
         displayRandomLots();
     }
 
-    //show the home page again with fresh lots (used after loading data)
+    // Show home page with fresh lots
     private void goHome() {
         displayRandomLots();
         mainPane.setCenter(homeContent);
     }
 
-    //select three unsold lots
+    // Pick three unsold lots
     private void displayRandomLots() {
         CustomLinkedList<AuctionLot> availableLots = new CustomLinkedList<>();
 
-        //get all avaiable lots
+        // Get available lots
         for(AuctionLot lot : App.auctionSystem.getAllLots()){
             if(!lot.isSold()){
                 availableLots.add(lot);
@@ -79,13 +80,13 @@ public class HomePageController {
         randomLot2 = selectRandomLot(availableLots);
         randomLot3 = selectRandomLot(availableLots);
 
-        //display lots
+        // Show lots
         displayLot(randomLot1, lotBox1, lotImageView1, titleLabel1, typeLabel1, currentBidLabel1, priceLabel1);
         displayLot(randomLot2, lotBox2, lotImageView2, titleLabel2, typeLabel2, currentBidLabel2, priceLabel2);
         displayLot(randomLot3, lotBox3, lotImageView3, titleLabel3, typeLabel3, currentBidLabel3, priceLabel3);
     }
 
-    //select rnadom lot from the list
+    // Pick random lot
     private AuctionLot selectRandomLot(CustomLinkedList<AuctionLot> avaiableLots) {
         if(avaiableLots.isEmpty()){
             return null;
@@ -103,14 +104,14 @@ public class HomePageController {
             }
             index++;
         }
-        //remove the selected lot to avoid duplicates
+        // Remove picked lot to avoid duplicates
         avaiableLots.removeAt(randomIndex);
         return selectedLot;
     }
 
-    //display the information of selected aution lot
+    // Show lot info
     private void displayLot(AuctionLot lot, VBox lotBox, ImageView imageView, Label titleLabel, Label typeLabel, Label currentBidLabel, Label priceLabel) {
-        //hide the card if lot not avaiable
+        // Hide card if no lot
         if(lot == null){
             lotBox.setVisible(false);
             return;
@@ -121,7 +122,7 @@ public class HomePageController {
         typeLabel.setText("Type: " + lot.getType());
         priceLabel.setText("Price: €" + lot.getPrice());
 
-        //display highest bid
+        // Show highest bid
         Bid highestBid = lot.getHighestBid();
         if(highestBid == null){
             currentBidLabel.setText("No bids yet");
@@ -129,18 +130,41 @@ public class HomePageController {
             currentBidLabel.setText("Current bid: €" + highestBid.getAmount());
         }
 
-        //display image of each lot
-        imageView.setImage(null);
+        // Show lot image
+        setFixedImage(imageView, null);
         if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()){
             try{
                 if(lot.getImageUrl().startsWith("/images/")){
-                    imageView.setImage(new Image(getClass().getResourceAsStream(lot.getImageUrl())));
+                    setFixedImage(imageView, new Image(getClass().getResourceAsStream(lot.getImageUrl())));
                 } else{
-                    imageView.setImage(new Image(lot.getImageUrl()));
+                    setFixedImage(imageView, new Image(lot.getImageUrl()));
                 }
             } catch (Exception e){
-                System.out.println("Could not load image" + lot.getImageUrl());;
+                System.out.println("Could not load image" + lot.getImageUrl());
             }
+        }
+    }
+
+    // Centre-crop image to fill the fixed fitWidth x fitHeight box
+    private void setFixedImage(ImageView imageView, Image image) {
+        imageView.setImage(image);
+        imageView.setViewport(null);
+        if(image == null || image.getWidth() == 0 || image.getHeight() == 0){
+            return;
+        }
+
+        double boxRatio = imageView.getFitWidth() / imageView.getFitHeight();
+        double w = image.getWidth();
+        double h = image.getHeight();
+
+        if(w / h > boxRatio){
+            // Too wide, trim the sides
+            double cropW = h * boxRatio;
+            imageView.setViewport(new Rectangle2D((w - cropW) / 2, 0, cropW, h));
+        } else {
+            // Too tall, trim top and bottom
+            double cropH = w / boxRatio;
+            imageView.setViewport(new Rectangle2D(0, (h - cropH) / 2, w, cropH));
         }
     }
 
@@ -163,7 +187,7 @@ public class HomePageController {
         }
     }
 
-    //open the details of selected lot
+    // Open lot details
     private void openLotDetails(AuctionLot lot) {
         if(lot==null){
             return;
@@ -208,7 +232,7 @@ public class HomePageController {
     }
 
 
-    // Load a new page into the centre of the main window
+    // Load page into main window centre
     private void loadPage(String filename) {
         try {
             Parent page = FXMLLoader.load(getClass().getResource(filename));
@@ -220,13 +244,13 @@ public class HomePageController {
         }
     }
 
-    //Open add auction lot screen
+    // Open add lot screen
     @FXML
     private void openAddAuctionLot(){
         loadPage("addAuctionLot.fxml");
     }
 
-    //Open search lot screen and so on...
+    // Open search lot screen, etc.
     @FXML
     private void openSearchAuctionLot(){
         loadPage("searchLot.fxml");
@@ -262,13 +286,13 @@ public class HomePageController {
         loadPage("auctionLotDetails.fxml");
     }
 
-    // Platform.exit() (not System.exit) so App.stop() runs and the data is auto-saved
+    // Platform.exit() so App.stop() auto-saves
     @FXML
     private void exit(){
         Platform.exit();
     }
 
-    // Save everything to the XML file
+    // Save to XML
     @FXML
     private void save(){
         if (App.saveData()) {
@@ -278,19 +302,18 @@ public class HomePageController {
         }
     }
 
-    // Reload everything from the XML file, replacing the current data
+    // Reload from XML
     @FXML
     private void load(){
         if (App.loadData()) {
-            goHome(); // back to the home page, showing the newly loaded lots
+            goHome(); // back to home page
             showMessage(Alert.AlertType.INFORMATION, "Data loaded from " + App.SAVE_FILE);
         } else {
             showMessage(Alert.AlertType.ERROR, "Could not load " + App.SAVE_FILE);
         }
     }
 
-    // Replace everything in the system with the example lots, bidders and bids,
-    // the same way Load replaces everything with the save file
+    // Replace all data with sample data
     @FXML
     private void loadSampleData(){
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
@@ -301,7 +324,7 @@ public class HomePageController {
         }
 
         App.auctionSystem.loadSampleData();
-        goHome(); // back to the home page, showing the newly loaded lots
+        goHome(); // back to home page
         showMessage(Alert.AlertType.INFORMATION, "Sample data loaded: "
                 + App.auctionSystem.getNumberOfLots() + " lots, "
                 + App.auctionSystem.getNumberOfBidders() + " bidders, "

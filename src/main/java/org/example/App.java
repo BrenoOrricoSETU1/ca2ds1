@@ -10,7 +10,7 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
-    // The single save file
+    // Save file
     public static final String SAVE_FILE = "auctionData.xml";
 
     public static AuctionSystem auctionSystem = new AuctionSystem();
@@ -31,13 +31,13 @@ public class App extends Application {
         stage.show();
     }
 
-    // Called by JavaFX when the window closes - save everything automatically
+    // Auto-save on window close
     @Override
     public void stop() {
         saveData();
     }
 
-    // Loads the save file if it exists, otherwise starts with an empty system
+    // Load save file, or start empty
     public static boolean loadData() {
         File file = new File(SAVE_FILE);
         if (!file.exists()) {
@@ -52,7 +52,7 @@ public class App extends Application {
         }
     }
 
-    // Saves all data to the save file
+    // Save all data
     public static boolean saveData() {
         try {
             auctionSystem.save(new File(SAVE_FILE));

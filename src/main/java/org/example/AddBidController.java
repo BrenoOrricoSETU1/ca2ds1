@@ -28,7 +28,7 @@ public class AddBidController {
     @FXML
     private Label currentBidLabel;
 
-    //Current bid shown again in the lot panel on the right
+    // Current bid in the right-hand lot panel
     @FXML
     private Label lotCurrentBidLabel;
 
@@ -60,19 +60,19 @@ public class AddBidController {
             return;
         }
 
-        //Get the ID of the selected lot
+        // Get selected lot ID
         String lotId = selectLotComboBox.getValue().split(" - ")[0];
 
-        //Find the lot using hashing
+        // Find lot by hash
         AuctionLot lot = App.auctionSystem.getLot(lotId);
         if(lot == null){
             return;
         }
 
-        //Display the title of the lot
+        // Show lot title
         lotTitleLabel.setText(lot.getTitle());
 
-        //Display image of the lot
+        // Show lot image
         lotImage.setImage(null);
         if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()) {
 
@@ -87,7 +87,7 @@ public class AddBidController {
             }
         }
 
-        //Get and display the highest bid
+        // Show highest bid
         Bid highestBid = lot.getHighestBid();
         String currentBid;
         if(highestBid == null){
@@ -98,7 +98,7 @@ public class AddBidController {
         currentBidLabel.setText(currentBid);
         lotCurrentBidLabel.setText("Current Bid: " + currentBid);
 
-        //Display lot status
+        // Show lot status
         if(lot.isSold()){
             statusLabel.setText("Sold");
         } else{
@@ -108,7 +108,7 @@ public class AddBidController {
 
     @FXML
     private void addBid(){
-        //check if all fields are filled
+        // Check all fields are filled
         if(selectBidderComboBox.getValue() == null ||
                 selectLotComboBox.getValue() == null ||
                 selectBidderComboBox.getValue().isEmpty()){
@@ -116,30 +116,30 @@ public class AddBidController {
                     return;
         }
 
-        //Get ID of lot and bidder
+        // Get lot and bidder IDs
         String lotId = selectLotComboBox.getValue().split(" - ")[0];
         String bidderId = selectBidderComboBox.getValue().split(" - ")[0];
 
         try{
-            //convert bid amount into a number
+            // Convert bid to a number
             double amount = Double.parseDouble(newBidField.getText());
 
-            //check if amount is a valid number
+            // Check amount is valid
             if(amount <= 0 || !Double.isFinite(amount)){
                 feedbackLabel.setText("Invalid amount. Please enter a valid bid amount");
                 return;
             }
 
-            //Add bid to auction system
+            // Add bid
             Bid bid = App.auctionSystem.addBid(lotId, bidderId, amount);
 
-            //Check if bid was added
+            // Check bid was added
             if(bid == null){
                 feedbackLabel.setText("Bid rejected. Please, check Current Bid and Lot Status");
             } else{
                 feedbackLabel.setText("Bid added successfully");
 
-                //Update the current bid
+                // Update current bid
                 selectLot();
                 newBidField.clear();
             }

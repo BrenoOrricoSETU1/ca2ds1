@@ -49,32 +49,32 @@ public class EditLotController {
         selectTypeComboBox.getItems().addAll("Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
     }
 
-    //display details of the selected lot
+    // Show selected lot details
     @FXML
     private void selectLot(){
         if(selectLotComboBox.getValue() == null){
             return;
         }
 
-        //get id of the selected lot
+        // Get selected lot ID
         String lotId = selectLotComboBox.getValue().split(" - ")[0];
 
-        //find lot using hashing method
+        // Find lot by hash
         AuctionLot lot = App.auctionSystem.getLot(lotId);
         if(lot == null){
             return;
         }
 
-        //display existing details of the lot in the fields
+        // Fill fields with lot details
         titleField.setText(lot.getTitle());
         selectTypeComboBox.setValue(lot.getType());
         descriptionField.setText(lot.getDescription());
         priceField.setText(String.valueOf(lot.getPrice()));
 
-        //concert stored year into date
+        // Convert stored year to date
         datePicker.setValue(LocalDate.of(lot.getYear(),1,1));
 
-        //keep and display image of lot on right side
+        // Show lot image
         imagePath = lot.getImageUrl();
         lotImageView.setImage(null);
         if(imagePath != null && !imagePath.isEmpty()){
@@ -95,7 +95,7 @@ public class EditLotController {
         feedbackLabel.setText("");
     }
 
-    //allow user to change image
+    // Change image
     @FXML
     private void chooseImage(){
         FileChooser fileChooser = new FileChooser();
@@ -110,7 +110,7 @@ public class EditLotController {
         }
     }
 
-    //check new details and edit lot
+    // Validate and edit lot
     @FXML
     private void editLot(){
         if(selectLotComboBox.getValue() == null){
@@ -123,7 +123,7 @@ public class EditLotController {
         LocalDate date = datePicker.getValue();
         String description = descriptionField.getText().trim();
 
-        //check if all fields are filled
+        // Check all fields are filled
         if(title.isEmpty() ||
                 type == null ||
                 date == null ||
@@ -133,19 +133,19 @@ public class EditLotController {
             return;
         }
         try{
-            //convert price into double
+            // Convert price to double
             double price = Double.parseDouble(priceField.getText());
             if(price <= 0){
                 feedbackLabel.setText("Please, enter a valid price");
                 return;
             }
 
-            //get the year from date picker
+            // Get year from date picker
             int year = date.getYear();
 
-            //update existing lot
+            // Update lot
             if(App.auctionSystem.editLot(lotId, title, description, type, year, price, imagePath)){
-                //items look like "LOT1 - Title", so use the selected position rather than searching for the ID
+                // Items are "LOT1 - Title", so use selected index
                 int index = selectLotComboBox.getSelectionModel().getSelectedIndex();
                 selectLotComboBox.getItems().set(index, lotId + " - " + title);
                 selectLotComboBox.setValue(lotId + " - " + title);

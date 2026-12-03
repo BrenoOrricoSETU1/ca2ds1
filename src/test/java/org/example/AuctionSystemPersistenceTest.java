@@ -9,11 +9,11 @@ import java.io.File;
 
 import static org.junit.Assert.*;
 
-// Tests for saving and loading the auction system to/from XML.
+// Save/load to XML tests
 public class AuctionSystemPersistenceTest {
 
     @Rule
-    public TemporaryFolder tempFolder = new TemporaryFolder(); // gives each test a throwaway folder
+    public TemporaryFolder tempFolder = new TemporaryFolder(); // temp folder per test
 
     private AuctionSystem system;
     private AuctionLot chair;
@@ -45,7 +45,7 @@ public class AuctionSystemPersistenceTest {
         file = tempFolder.newFile("test.xml");
     }
 
-    // Saves the set-up system and loads it into a brand new AuctionSystem
+    // Save and reload into a new AuctionSystem
     private AuctionSystem saveAndReload() throws Exception {
         system.save(file);
         AuctionSystem loaded = new AuctionSystem();
@@ -102,7 +102,7 @@ public class AuctionSystemPersistenceTest {
         assertEquals(chair.getSaleDate(), lot.getSaleDate());
         assertTrue(loaded.getBid(winningBid.getBidId()).isAccepted());
 
-        // an unsold lot should still be unsold and still take higher bids only
+        // Unsold lot still takes only higher bids
         AuctionLot unsold = loaded.getLot(vase.getLotId());
         assertFalse(unsold.isSold());
         assertNull(loaded.addBid(vase.getLotId(), mary.getBidderId(), 500));
@@ -125,8 +125,7 @@ public class AuctionSystemPersistenceTest {
 
     @Test
     public void bidsAreStillSharedBetweenLotBidderAndTable() throws Exception {
-        // XStream should restore one Bid object, not three separate copies,
-        // so withdrawing it after loading removes it everywhere.
+        // Bid loads as one shared object, so withdrawing removes it everywhere
         AuctionSystem loaded = saveAndReload();
         Bid bid = loaded.getBid(vaseBid.getBidId());
         assertSame(bid, loaded.getLot(vase.getLotId()).getBids().get(0));
@@ -178,7 +177,7 @@ public class AuctionSystemPersistenceTest {
             system.load(missing);
             fail("Loading a missing file should throw an exception");
         } catch (Exception expected) {
-            // current data should be untouched
+            // Current data untouched
             assertEquals(2, system.getNumberOfLots());
         }
     }

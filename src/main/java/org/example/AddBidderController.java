@@ -30,7 +30,7 @@ public class AddBidderController {
 
     @FXML
     private void addBidder(){
-        //Updating the fields and trimming them to remove spaces in the end
+        // Read and trim fields
         String name = nameField.getText().trim();
         String address = addressField.getText().trim();
         String email = emailField.getText().trim();
@@ -46,24 +46,23 @@ public class AddBidderController {
             return;
         }
 
-        //Adding regular expressions for phone number
+        // Validate phone with regex
         if(!phone.matches("[+]?[0-9]{7,15}")){
             feedbackLabel.setText("Please, enter a valid phone number");
             return;
         }
 
-        //Same for email
+        // Validate email with regex
         if(!email.matches("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}")){
             feedbackLabel.setText("Please, enter a valid email address");
             return;
         }
 
-        //Adding Bidder to auction system
-        //Argument order must match addBidder(name, address, phone, email)
+        // Add bidder (name, address, phone, email)
         Bidder bidder = App.auctionSystem.addBidder(name, address, phone, email);
         feedbackLabel.setText("Successfully added bidder. ID: " + bidder.getBidderId() + " - Name: " + bidder.getName());
 
-        //Clear the fields after adding the bidder
+        // Clear fields
         nameField.clear();
         addressField.clear();
         emailField.clear();

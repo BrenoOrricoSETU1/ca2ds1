@@ -5,7 +5,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-// Tests for adding, editing, withdrawing, bidding and selling in the auction system
+// Add, edit, withdraw, bid and sell tests
 public class AuctionSystemTest {
 
     private AuctionSystem system;
@@ -82,7 +82,7 @@ public class AuctionSystemTest {
         assertNull(system.addBid("LOT1", "BIDDER2", 200));
         assertEquals(1, system.getNumberOfBids());
         assertEquals(0, john.getBids().size());
-        // the rejected bid should not have used up BID2
+        // Rejected bid shouldn't use up BID2
         assertEquals("BID2", system.addBid("LOT1", "BIDDER2", 230).getBidId());
     }
 

@@ -44,21 +44,21 @@ public class EditBidderController {
             return;
         }
 
-        //get id of selected bidder
+        // Get selected bidder ID
         String bidderId =  selectBidderComboBox.getValue().split(" - ")[0];
 
-        //find bidder using hash
+        // Find bidder by hash
         Bidder bidder = App.auctionSystem.getBidder(bidderId);
         if(bidder == null){
             return;
         }
 
-        //display the bidder information on the fields
+        // Fill fields with bidder info
         nameField.setText(bidder.getName());
         emailField.setText(bidder.getEmail());
         addressField.setText(bidder.getAddress());
         phoneField.setText(bidder.getPhone());
-        //not show anything on feedback label yet
+        // Clear feedback label
         feedbackLabel.setText("");
     }
 
@@ -74,19 +74,19 @@ public class EditBidderController {
         String address = addressField.getText().trim();
         String phone = phoneField.getText().trim();
 
-        //check if all fields are filled
+        // Check all fields are filled
         if(name.isEmpty() || email.isEmpty() || address.isEmpty() || phone.isEmpty()){
             feedbackLabel.setText("Please fill all the fields");
             return;
         }
 
-        //validate phone number
+        // Validate phone
         if(!phone.matches("[+]?[0-9]{7,15}")){
             feedbackLabel.setText("Invalid phone number");
             return;
         }
 
-        //validate email using regular expressions
+        // Validate email with regex
         if(!email.matches("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}")){
             feedbackLabel.setText("Invalid Email. Correct format: example@example.com");
             return;

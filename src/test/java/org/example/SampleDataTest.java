@@ -5,7 +5,7 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-// Tests for the demo sample data
+// Sample data tests
 public class SampleDataTest {
 
     private AuctionSystem system;
@@ -48,7 +48,7 @@ public class SampleDataTest {
 
     @Test
     public void bidsHaveDifferentTimesForSorting() {
-        // Mary bid on the chair, the painting and the clock on three different days
+        // Mary bid on chair, painting and clock on different days
         Bidder mary = system.getBidder("BIDDER1");
         CustomLinkedList<Bid> byDate = Sorter.sortBidsByDateAscending(mary.getBids());
         assertEquals(3, byDate.size());
@@ -67,7 +67,7 @@ public class SampleDataTest {
         assertEquals(11, other.getNumberOfLots());
         assertEquals(5, other.getNumberOfBidders());
         assertEquals(0, other.getLotsByType("Misc").size());
-        // IDs start again from 1, so LOT1 is the first sample lot, not the old one
+        // IDs reset, so LOT1 is the first sample lot
         assertEquals("Victorian Oak Chair", other.getLot("LOT1").getTitle());
         assertEquals("Mary Murphy", other.getBidder("BIDDER1").getName());
     }

@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 import static org.junit.Assert.*;
 
-// Tests for the bidding and selling rules on a single lot
+// Bidding and selling rules on one lot
 public class AuctionLotTest {
 
     private static final LocalDateTime TIME = LocalDateTime.of(2024, 3, 15, 14, 30);

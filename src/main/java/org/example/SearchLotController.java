@@ -54,24 +54,24 @@ public class SearchLotController {
     @FXML
     private TableColumn<AuctionLot, String> statusColumn;
 
-    //put information inside combo boxes
+    // Fill combo boxes
     @FXML
     private void initialize() {
         typeComboBox.getItems().addAll("All", "Ceramics", "Furniture", "Art", "Jewellery", "Collectables", "Other");
         typeComboBox.setValue("All");
 
-        //putting sorting options
+        // Add sort options
         sortComboBox.getItems().addAll("Title A-Z", "Title Z-A", "Year Ascending", "Year Descending", "Type A-Z", "Type Z-A", "Price Ascending", "Price Descending", "Availability Ascending", "Available");
         sortComboBox.setValue("Title A-Z");
 
-        //put info inside the table columns
+        // Set up table columns
         lotIdColumn.setCellValueFactory(new PropertyValueFactory<>("lotId"));
         lotTitleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
         typeColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
         yearColumn.setCellValueFactory(new PropertyValueFactory<>("year"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
 
-        //display status of each lot
+        // Show lot status
         statusColumn.setCellValueFactory(cellData -> {
             AuctionLot lot = cellData.getValue();
             if (lot.isSold()) {
@@ -81,7 +81,7 @@ public class SearchLotController {
             }
         });
 
-        //disable javafx built-in sorting options
+        // Disable JavaFX built-in sorting
         lotIdColumn.setSortable(false);
         lotTitleColumn.setSortable(false);
         typeColumn.setSortable(false);
@@ -89,10 +89,10 @@ public class SearchLotController {
         priceColumn.setSortable(false);
         statusColumn.setSortable(false);
 
-        //display all lots when page opens
+        // Show all lots on open
         search();
 
-        //auto search
+        // Auto search
         titleField.textProperty().addListener((observable, oldValue, newValue) -> search());
         yearField.textProperty().addListener((observable, oldValue, newValue) -> search());
         keywordField.textProperty().addListener((observable, oldValue, newValue) -> search());
@@ -102,13 +102,13 @@ public class SearchLotController {
 
     @FXML
     private void search() {
-        //get the search criteria
+        // Get search criteria
         String title = titleField.getText().trim().toLowerCase();
         String type = typeComboBox.getValue();
         String year = yearField.getText().trim();
         String keyword = keywordField.getText().trim().toLowerCase();
 
-        //check if year entered is valid using regular expressions
+        // Validate year with regex
         if(!year.isEmpty() && !year.matches("[0-9]{1,4}")){
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setContentText("Please enter a valid year");
@@ -116,7 +116,7 @@ public class SearchLotController {
             return;
         }
 
-        //get the lots using hashing if a type is selected
+        // Get lots by type via hash
         CustomLinkedList<AuctionLot> lots;
         if(type == null || type.equals("All")){
             lots = App.auctionSystem.getAllLots();
@@ -124,21 +124,21 @@ public class SearchLotController {
             lots = App.auctionSystem.getLotsByType(type);
         }
 
-        //store matching lots
+        // Store matches
         CustomLinkedList<AuctionLot> results = new CustomLinkedList<>();
         for(AuctionLot lot : lots){
             boolean matchesTitle = title.isEmpty() || lot.getTitle().toLowerCase().contains(title);
             boolean matchesYear = year.isEmpty() || lot.getYear() == Integer.parseInt(year);
             boolean matchesKeyword = keyword.isEmpty() || lot.getDescription().toLowerCase().contains(keyword);
 
-            //add lots that match the search criteria
+            // Add matching lots
             if(matchesTitle && matchesYear && matchesKeyword){
                 results.add(lot);
             }
         }
 
 
-        //sort the matching lots
+        // Sort matches
         String sortOption = sortComboBox.getValue();
 
         if("Title A-Z".equals(sortOption)){
@@ -170,7 +170,7 @@ public class SearchLotController {
         }
 
 
-        //display the sorted search results
+        // Show results
         lotTable.getItems().clear();
         for(AuctionLot lot : results){
             lotTable.getItems().add(lot);
@@ -199,13 +199,13 @@ public class SearchLotController {
             try{
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("auctionLotDetails.fxml"));
                 Parent page  = loader.load();
-                // get the auction lot details controller
+                // Get lot details controller
                 AuctionLotDetailsController controller = loader.getController();
 
-                //select the auction lot
+                // Select the lot
                 controller.selectLotById(lot.getLotId());
 
-                //display the page in the main pane
+                // Show page in main pane
                 BorderPane mainPane = (BorderPane) lotTable.getScene().getRoot();
                 mainPane.setCenter(page);
             } catch (IOException e) {

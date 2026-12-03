@@ -8,7 +8,7 @@ import java.util.NoSuchElementException;
 
 import static org.junit.Assert.*;
 
-// Tests for the custom linked list used throughout the system
+// Custom linked list tests
 public class CustomLinkedListTest {
 
     private CustomLinkedList<String> list;
@@ -18,7 +18,7 @@ public class CustomLinkedListTest {
         list = new CustomLinkedList<>();
     }
 
-    // Fills the list with A, B, C
+    // Fill with A, B, C
     private void addABC() {
         list.add("A");
         list.add("B");
@@ -46,7 +46,7 @@ public class CustomLinkedListTest {
     public void addFirstPutsItemAtTheStart() {
         list.addFirst("B");
         list.addFirst("A");
-        list.add("C"); // tail must still be correct after addFirst on an empty list
+        list.add("C"); // tail must be set after addFirst on empty list
         assertEquals("[A, B, C]", list.toString());
     }
 
@@ -99,7 +99,7 @@ public class CustomLinkedListTest {
         assertEquals("D", list.removeAt(1));
         assertEquals("[B]", list.toString());
 
-        // tail was removed, so adding again must still work
+        // Tail removed, adding must still work
         list.add("E");
         assertEquals("[B, E]", list.toString());
     }

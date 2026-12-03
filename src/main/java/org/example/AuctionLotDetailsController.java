@@ -81,22 +81,22 @@ public class AuctionLotDetailsController {
         if(selectLotComboBox.getValue() == null){
             return;
         }
-        //Get Id of selected lot
+        // Get selected lot ID
         String lotId = selectLotComboBox.getValue().split(" - ")[0];
-        //find the lost using hashing
+        // Find lot by hash
         AuctionLot lot = App.auctionSystem.getLot(lotId);
         if(lot == null){
             return;
         }
 
-        //Display the lot details
+        // Show lot details
         titleLabel.setText(lot.getTitle());
         typeLabel.setText(lot.getType());
         yearLabel.setText(String.valueOf(lot.getYear()));
         priceLabel.setText("Guide price: € " + lot.getPrice());
         descriptionTextArea.setText(lot.getDescription());
 
-        //Display image
+        // Show image
         imageViewLot.setImage(null);
         if(lot.getImageUrl() != null && !lot.getImageUrl().isEmpty()) {
             try {
@@ -110,7 +110,7 @@ public class AuctionLotDetailsController {
             }
         }
 
-        //show current bid
+        // Show current bid
         Bid highestBid = lot.getHighestBid();
         if(highestBid == null){
             currentBidLabel.setText("No bids yet");
@@ -118,21 +118,21 @@ public class AuctionLotDetailsController {
             currentBidLabel.setText("Current bid: € " + highestBid.getAmount());
         }
 
-        //show status
+        // Show status
         if(lot.isSold()){
             statusLabel.setText("Sold for € " + lot.getFinalPrice() + " on " + lot.getFormattedSaleDate());
         } else{
             statusLabel.setText("Available");
         }
 
-        //display the bids sorted highest first (insertion sort in Sorter)
+        // Show bids highest first
         bidHistoryTable.getItems().clear();
         for(Bid bid : Sorter.sortBidsByAmountDescending(lot.getBids())){
             bidHistoryTable.getItems().add(bid);
         }
     }
 
-    //Sell the selected lot
+    // Sell selected lot
     @FXML
     private void sellLot(){
         if(selectLotComboBox.getValue() == null){
@@ -142,14 +142,14 @@ public class AuctionLotDetailsController {
         String lotId = selectLotComboBox.getValue().split(" - ")[0];
         if(App.auctionSystem.sellLot(lotId)){
             feedbackLabel.setText("Lot sold");
-            //update lot details after selling
+            // Refresh lot details
             selectLot();
         } else{
             feedbackLabel.setText("Unable to sell");
         }
     }
 
-    //Withdraw lot
+    // Withdraw lot
     @FXML
     private void withdrawLot(){
         if(selectLotComboBox.getValue() == null){
@@ -162,13 +162,13 @@ public class AuctionLotDetailsController {
 
         AuctionLot lot = App.auctionSystem.getLot(lotId);
 
-        //Avoid sold lots to be withdrawn
+        // Sold lots can't be withdrawn
         if(lot == null || lot.isSold()){
             feedbackLabel.setText("Unable to withdraw this lot");
             return;
         }
         if(App.auctionSystem.withdrawLot(lotId)){
-            //remove the withdrawn lot from the select lot option
+            // Remove withdrawn lot from selector
             selectLotComboBox.getItems().remove(selectedLot);
             clearDetails();
             feedbackLabel.setText("Lot withdrawn");
@@ -184,10 +184,10 @@ public class AuctionLotDetailsController {
             feedbackLabel.setText("Please, select a bid to withdraw");
             return;
         }
-        //withdraw bid from the system
+        // Withdraw bid
         if(App.auctionSystem.withdrawBid(bid.getBidId())){
             feedbackLabel.setText("Bid withdrawn");
-            //update the bid history and current bid
+            // Refresh bid history and current bid
             selectLot();
         } else{
             feedbackLabel.setText("Unable to withdraw the bid");

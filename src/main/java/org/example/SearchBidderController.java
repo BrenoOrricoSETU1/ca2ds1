@@ -47,29 +47,29 @@ public class SearchBidderController {
 
     @FXML
     private void initialize() {
-        //filling sorting options box
+        // Fill sort options
         sortComboBox.getItems().addAll("Name A-Z", "Name Z-A", "Address A-Z", "Address Z-A");
 
         sortComboBox.setValue("Name A-Z");
 
-        //set up table columns
+        // Set up table columns
         bidderIdColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getBidderId()));
         nameColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
         addressColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getAddress()));
         phoneColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getPhone()));
         emailColumn.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getEmail()));
 
-        //disable JavaFx build-in sorting
+        // Disable JavaFX built-in sorting
         bidderIdColumn.setSortable(false);
         nameColumn.setSortable(false);
         addressColumn.setSortable(false);
         phoneColumn.setSortable(false);
         emailColumn.setSortable(false);
 
-        //displaying all bidders
+        // Show all bidders
         search();
 
-        //auto search
+        // Auto search
         nameField.textProperty().addListener((observable, oldValue, newValue) -> search());
         addressField.textProperty().addListener((observable, oldValue, newValue) -> search());
         sortComboBox.valueProperty().addListener((observable, oldValue, newValue) -> search());
@@ -77,26 +77,26 @@ public class SearchBidderController {
 
     @FXML
     private void search(){
-        //get search criteria
+        // Get search criteria
         String name = nameField.getText().trim().toLowerCase();
         String address = addressField.getText().trim().toLowerCase();
 
-        //get all bidders
+        // Get all bidders
         CustomLinkedList<Bidder> bidders = App.auctionSystem.getAllBidders();
 
-        //store matching bidders
+        // Store matches
         CustomLinkedList<Bidder> results = new CustomLinkedList<>();
         for(Bidder bidder : bidders){
             boolean matchesName = name.isEmpty() || bidder.getName().toLowerCase().contains(name);
             boolean matchesAddress = address.isEmpty() || bidder.getAddress().toLowerCase().contains(address);
 
-            //add bidders that matches the criteria
+            // Add matching bidders
             if(matchesName && matchesAddress){
                 results.add(bidder);
             }
         }
 
-        //sort matching bidders
+        // Sort matches
         String sortOption = sortComboBox.getValue();
         if("Name A-Z".equals(sortOption)){
             results = Sorter.sortBidders(results, "name", true);
@@ -110,7 +110,7 @@ public class SearchBidderController {
         else if("Address Z-A".equals(sortOption)){
             results = Sorter.sortBidders(results, "address", false);
         }
-        //display sorted search results
+        // Show results
         bidderTable.getItems().clear();
         for(Bidder bidder : results){
             bidderTable.getItems().add(bidder);
